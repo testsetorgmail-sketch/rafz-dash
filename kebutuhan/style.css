@@ -1180,3 +1180,233 @@ align-items: flex-start;
 max-width: 100%;
 }
 }
+/* =====================================
+   RAFZVELTY — MOBILE POLISH FIX
+===================================== */
+
+@media (max-width: 700px) {
+
+  /* HEADER */
+  .topbar {
+    min-height: 76px;
+    padding: 12px 5%;
+  }
+
+  .brand {
+    font-size: 21px;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 14px;
+  }
+
+  .menu-toggle {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 14px;
+  }
+
+  /* HERO */
+  .hero {
+    padding-top: 65px;
+  }
+
+  .eyebrow {
+    margin-bottom: 28px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  h1 {
+    font-size: clamp(39px, 9vw, 58px);
+    letter-spacing: -2px;
+    line-height: 1.12;
+  }
+
+  .hero-copy {
+    margin-top: 22px;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 100%;
+  }
+
+  /* BANNER */
+  .banner-frame {
+    margin-top: 38px;
+    aspect-ratio: 1.5 / 1;
+    border-radius: 20px;
+  }
+
+  /* ABOUT */
+  .intro-grid {
+    padding: 75px 0;
+    gap: 25px;
+  }
+
+  .intro-content h2,
+  .section-head h2 {
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+  }
+
+  .intro-content p {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .signature {
+    margin-top: 25px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  /* DIGITAL TOOLS */
+  .launch {
+    padding: 25px 0 65px;
+  }
+
+  .section-head {
+    margin-bottom: 28px;
+    gap: 15px;
+  }
+
+  .section-head .intro-label {
+    margin-bottom: 13px;
+  }
+
+  .available {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  /* RAFZ AI CARD */
+  .tool-card {
+    padding: 23px;
+    border-radius: 21px;
+  }
+
+  .tool-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .tool-status {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .tool-info {
+    margin-top: 23px;
+  }
+
+  .tool-tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .tool-info h3 {
+    font-size: 29px;
+    margin-top: 10px;
+  }
+
+  .tool-info p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 9px;
+  }
+
+  /* COMING SOON */
+  .coming-row {
+    gap: 10px;
+    margin-top: 30px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .coming-row b {
+    font-size: 8px;
+  }
+
+  /* QUICK ACCESS */
+  .swipe-control {
+    height: 58px;
+    margin-top: 25px;
+    border-radius: 40px;
+  }
+
+  .swipe-text {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 0 55px 0 12px;
+  }
+
+  .swipe-track {
+    width: 44px;
+    height: 44px;
+    right: 6px;
+    top: 6px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 30px 5%;
+    gap: 17px;
+  }
+
+  footer > span {
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+
+  .footer-brand {
+    font-size: 19px;
+  }
+
+  .footer-brand .brand-mark {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  /* NAVIGATION */
+  .menu-panel {
+    position: fixed;
+    top: 90px;
+    right: 5%;
+    width: 90%;
+    max-width: 390px;
+    padding: 20px;
+  }
+
+}
+
+/* EXTRA SMALL SCREEN */
+@media (max-width: 360px) {
+
+  h1 {
+    font-size: 37px;
+  }
+
+  .tool-card {
+    padding: 19px;
+  }
+
+  .swipe-text {
+    font-size: 8px;
+  }
+
+  .available {
+    font-size: 8px;
+  }
+
+}
