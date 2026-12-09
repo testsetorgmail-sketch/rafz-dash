@@ -533,3 +533,46 @@ console.log(
     "%c TWO TOOLS CONNECTED ",
     "background:#092d35;color:#35e99a;padding:7px 12px;font-weight:bold;border-radius:5px;"
 );
+// ==========================================
+// RESET SWIPE SAAT KEMBALI KE DASHBOARD
+// ==========================================
+
+function resetAllSwipeControls() {
+const controls = [
+"swipeControl",
+"snapSwipeControl"
+];
+
+controls.forEach(id => {
+    const control = document.getElementById(id);
+    if (!control) return;
+
+    const track = control.querySelector(".swipe-track");
+    const arrow = control.querySelector(".swipe-arrow");
+
+    if (track) {
+        track.style.transition = "transform 250ms ease";
+        track.style.transform = "translateX(0)";
+    }
+
+    if (arrow) {
+        arrow.style.transition = "transform 250ms ease";
+        arrow.style.transform = "translateX(0)";
+    }
+
+    control.classList.remove("completed", "active");
+});
+
+}
+
+// Saat dashboard dibuka kembali
+window.addEventListener("pageshow", () => {
+resetAllSwipeControls();
+});
+
+// Saat halaman kembali terlihat
+document.addEventListener("visibilitychange", () => {
+if (!document.hidden) {
+resetAllSwipeControls();
+}
+});
