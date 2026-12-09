@@ -13,12 +13,11 @@
       loop
       playsinline
       preload="auto"
-      poster="assets/background-poster.jpg">  <source src="assets/background.mp4" type="video/mp4">
-</video>
-
+      poster="assets/background-poster.jpg">
+      <source src="assets/background.mp4" type="video/mp4">
+    </video>
   </div>  <!-- VIDEO OVERLAY -->  <div class="video-overlay"></div>  <!-- AMBIENT EFFECT -->  <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>  <!-- HEADER -->  <header class="topbar"><a href="#home" class="brand">
-
   <div class="brand-mark">
     <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
   </div>
@@ -26,19 +25,18 @@
   <span class="brand-name">
     Rafz<span class="brand-light">Velty</span>
   </span>
-
 </a>
 
 <button
   class="menu-toggle"
   id="menuToggle"
   aria-label="Buka menu"
-  aria-expanded="false">
+  aria-expanded="false"
+  aria-controls="menuPanel">
 
   <span></span>
   <span></span>
   <span></span>
-
 </button>
 
   </header>  <!-- MENU SCRIM -->  <div class="scrim" id="scrim"></div>  <!-- NAVIGATION MENU -->  <nav class="menu-panel" id="menuPanel" aria-hidden="true"><div class="menu-heading">
@@ -116,7 +114,6 @@
     Welcome to <strong>RafzVelty</strong>, a digital space for
     creativity, technology, projects, and innovation.
   </p>
-
 
   <!-- HERO BANNER -->
   <div class="banner-frame">
@@ -207,8 +204,7 @@
       <div class="tool-icon">
         <img
           src="assets/rafzvelty-logo.png"
-          alt="RAFZ AI"
-          style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">
+          alt="RAFZ AI">
       </div>
 
       <span class="tool-status maintenance">
@@ -300,28 +296,49 @@
   © 2026 RAFZVELTY
 </span>
 
-  </footer>  <!-- TOAST -->  <div class="toast" id="toast" role="status" aria-live="polite"></div>  <!-- HIDDEN BACKGROUND MUSIC -->  <audio id="bgMusic" autoplay loop preload="auto">
-    <source src="assets/music.m4a" type="audio/mp4">
-  </audio>  <!-- POSITION FIX FOR EXISTING CSS -->  <style>
-    .menu-panel {
-      position: fixed !important;
-      z-index: 30 !important;
-    }
+  </footer>  <!-- TOAST -->  <div class="toast" id="toast" role="status" aria-live="polite"></div>  <!-- HIDDEN BACKGROUND MUSIC --><audio
+id="bgMusic"
+autoplay
+loop
+preload="auto">
+<source src="assets/music.m4a" type="audio/mp4">
+</audio>
 
-    .scrim {
-      position: fixed !important;
-      z-index: 15 !important;
-    }
+  <!-- BACKGROUND MUSIC AUTOPLAY FALLBACK -->  <script>
+    (() => {
+      const music = document.getElementById("bgMusic");
 
-    .toast {
-      position: fixed !important;
-      z-index: 100 !important;
-    }
+      if (!music) return;
 
-    .tool-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-  </style>  <script src="app.js"></script></body>
+      music.loop = true;
+      music.volume = 0.35;
+
+      let started = false;
+
+      function startMusic() {
+        if (started) return;
+
+        music.play()
+          .then(() => {
+            started = true;
+
+            document.removeEventListener("click", startMusic);
+            document.removeEventListener("touchstart", startMusic);
+            document.removeEventListener("keydown", startMusic);
+          })
+          .catch(() => {
+            // Browser memblokir autoplay.
+            // Coba lagi setelah interaksi pertama.
+          });
+      }
+
+      // Coba otomatis saat halaman dibuka.
+      startMusic();
+
+      // Fallback tanpa tombol atau notifikasi.
+      document.addEventListener("click", startMusic);
+      document.addEventListener("touchstart", startMusic);
+      document.addEventListener("keydown", startMusic);
+    })();
+  </script>  <script src="app.js"></script></body>
 </html>
