@@ -1546,3 +1546,52 @@ max-width: 100%;
     }
 
 }
+/* FLOATING MUSIC BUTTON */
+
+.music-button {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 19px;
+  border: 1px solid rgba(84, 217, 237, .3);
+  border-radius: 50px;
+  background: rgba(7, 20, 39, .85);
+  color: #eafaff;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .3),
+              0 0 20px rgba(50, 138, 255, .12);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.music-button:active {
+  transform: scale(.94);
+}
+
+.music-icon {
+  color: var(--cyan);
+  font-size: 15px;
+}
+
+.music-button.playing {
+  border-color: rgba(84, 217, 237, .55);
+  box-shadow: 0 0 22px rgba(84, 217, 237, .15);
+}
+
+@media (max-width: 700px) {
+  .music-button {
+    right: 14px;
+    bottom: 22px;
+    padding: 12px 16px;
+    font-size: 9px;
+  }
+}
