@@ -1,5 +1,6 @@
 // ==========================================
 // RAFZVELTY — MAIN APPLICATION
+// Version 2.0
 // ==========================================
 
 "use strict";
@@ -8,259 +9,574 @@
 // CONFIGURATION
 // ==========================================
 
-const CHAT_AI_URL = "https://rafzai-web.pages.dev/";
+const CONFIG = {
+    CHAT_AI_URL: "https://rafzai-web.pages.dev/",
+    MUSIC_VOLUME: 0.35,
+    SWIPE_THRESHOLD: 0.72,
+    SWIPE_ANIMATION: 180
+};
+
 
 // ==========================================
 // DOM ELEMENTS
 // ==========================================
 
-const toggle = document.getElementById("menuToggle");
-const panel = document.getElementById("menuPanel");
+const menuToggle = document.getElementById("menuToggle");
+const menuPanel = document.getElementById("menuPanel");
 const scrim = document.getElementById("scrim");
 
 const menuChat = document.getElementById("menuChat");
+const swipeControl = document.getElementById("swipeControl");
+
+const backgroundVideo = document.getElementById("backgroundVideo");
+const backgroundMusic = document.getElementById("bgMusic");
+
 const toast = document.getElementById("toast");
 
+
 // ==========================================
-// MENU SYSTEM
+// NAVIGATION MENU
 // ==========================================
 
 function setMenu(open) {
-if (!toggle || !panel || !scrim) return;
 
-toggle.classList.toggle("active", open);
-panel.classList.toggle("open", open);
-scrim.classList.toggle("active", open);
-
-toggle.setAttribute("aria-expanded", String(open));
-panel.setAttribute("aria-hidden", String(!open));
-
-document.body.classList.toggle("menu-open", open);
-
-}
-
-if (toggle && panel && scrim) {
-toggle.addEventListener("click", () => {
-setMenu(!panel.classList.contains("open"));
-});
-
-scrim.addEventListener("click", () => {
-    setMenu(false);
-});
-
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        setMenu(false);
+    if (!menuToggle || !menuPanel || !scrim) {
+        return;
     }
-});
 
-panel.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", () => {
-        setMenu(false);
-    });
-});
+    menuToggle.classList.toggle("active", open);
+
+    menuPanel.classList.toggle("open", open);
+
+    // Mendukung kedua nama class CSS
+    scrim.classList.toggle("show", open);
+    scrim.classList.toggle("active", open);
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+    menuPanel.setAttribute(
+        "aria-hidden",
+        String(!open)
+    );
+
+    document.body.classList.toggle(
+        "menu-open",
+        open
+    );
 
 }
 
+
+// Buka / tutup menu
+
+if (menuToggle && menuPanel && scrim) {
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen =
+            menuPanel.classList.contains("open");
+
+        setMenu(!isOpen);
+
+    });
+
+
+    // Tutup ketika scrim diklik
+
+    scrim.addEventListener("click", () => {
+
+        setMenu(false);
+
+    });
+
+
+    // Tutup menggunakan tombol Escape
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+
+            setMenu(false);
+
+        }
+
+    });
+
+
+    // Tutup ketika link navigasi diklik
+
+    menuPanel.querySelectorAll("a").forEach((link) => {
+
+        link.addEventListener("click", () => {
+
+            setMenu(false);
+
+        });
+
+    });
+
+}
+
+
 // ==========================================
-// TOAST NOTIFICATION
+// TOAST SYSTEM
 // ==========================================
 
-let toastTimer;
+let toastTimer = null;
 
 function showToast(message) {
-if (!toast) return;
 
-toast.textContent = message;
-toast.classList.add("show");
+    if (!toast) return;
 
-clearTimeout(toastTimer);
+    toast.textContent = message;
 
-toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-}, 3000);
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3000);
 
 }
 
+
 // ==========================================
-// OPEN RAFZ AI
+// RAFZ AI NAVIGATION
 // ==========================================
 
 function openChat() {
-if (!CHAT_AI_URL) {
-showToast("RAFZ AI belum tersedia.");
-return;
+
+    if (!CONFIG.CHAT_AI_URL) {
+
+        showToast("RAFZ AI belum tersedia.");
+
+        return;
+
+    }
+
+    window.location.href = CONFIG.CHAT_AI_URL;
+
 }
 
-window.location.href = CHAT_AI_URL;
 
-}
+// ==========================================
+// RAFZ AI MENU LINK
+// ==========================================
 
 if (menuChat) {
-menuChat.addEventListener("click", (event) => {
-event.preventDefault();
 
-    setMenu(false);
-    openChat();
-});
+    menuChat.addEventListener("click", () => {
 
-}
+        setMenu(false);
 
-// ==========================================
-// SWIPE TO OPEN RAFZ AI
-// Swipe direction: RIGHT TO LEFT
-// ==========================================
-
-const slider = document.getElementById("swipeControl");
-
-if (slider) {
-const knob = slider.querySelector(".swipe-track");
-
-if (knob) {
-    let startX = 0;
-    let offset = 0;
-    let dragging = false;
-    let completed = false;
-
-    function getMaxOffset() {
-        return Math.max(
-            0,
-            slider.clientWidth - knob.offsetWidth - 14
-        );
-    }
-
-    function begin(event) {
-        if (completed) return;
-
-        dragging = true;
-        startX = event.clientX;
-        offset = 0;
-
-        slider.classList.add("dragging");
-
-        if (slider.setPointerCapture) {
-            slider.setPointerCapture(event.pointerId);
-        }
-    }
-
-    function move(event) {
-        if (!dragging) return;
-
-        const max = getMaxOffset();
-
-        offset = Math.max(
-            -max,
-            Math.min(0, event.clientX - startX)
-        );
-
-        knob.style.transform = `translateX(${offset}px)`;
-    }
-
-    function end() {
-        if (!dragging) return;
-
-        dragging = false;
-        slider.classList.remove("dragging");
-
-        const max = getMaxOffset();
-
-        if (max > 0 && Math.abs(offset) >= max * 0.72) {
-            completed = true;
-
-            knob.style.transform = `translateX(${-max}px)`;
-            slider.classList.add("done");
-
-            setTimeout(openChat, 180);
-        } else {
-            knob.style.transform = "translateX(0)";
-        }
-    }
-
-    slider.addEventListener("pointerdown", begin);
-    slider.addEventListener("pointermove", move);
-    slider.addEventListener("pointerup", end);
-    slider.addEventListener("pointercancel", end);
-
-    slider.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openChat();
-        }
     });
-}
 
 }
+
 
 // ==========================================
-// HIDDEN BACKGROUND MUSIC
+// SWIPE CONTROL
 // ==========================================
 
-(function backgroundMusic() {
-const music = document.getElementById("bgMusic");
+if (swipeControl) {
 
-if (!music) return;
+    const knob = swipeControl.querySelector(
+        ".swipe-track"
+    );
 
-music.loop = true;
-music.volume = 0.35;
-music.muted = false;
-music.preload = "auto";
+    if (knob) {
 
-let isPlaying = false;
+        let startX = 0;
+        let currentOffset = 0;
 
-function removeListeners() {
-    document.removeEventListener("click", startMusic);
-    document.removeEventListener("touchstart", startMusic);
-    document.removeEventListener("keydown", startMusic);
-}
+        let dragging = false;
+        let completed = false;
 
-function startMusic() {
-    if (isPlaying) return;
+        let direction = 1;
 
-    music.play()
-        .then(() => {
-            isPlaying = true;
-            removeListeners();
-        })
-        .catch(() => {
-            // Autoplay diblokir browser.
-            // Coba kembali setelah interaksi pengguna.
+
+        // Menentukan arah swipe berdasarkan posisi knob
+
+        function getDirection() {
+
+            const style = window.getComputedStyle(knob);
+
+            if (style.right !== "auto") {
+                return -1;
+            }
+
+            return 1;
+
+        }
+
+
+        // Menghitung jarak maksimum
+
+        function getMaxOffset() {
+
+            return Math.max(
+                0,
+                swipeControl.clientWidth -
+                knob.offsetWidth - 14
+            );
+
+        }
+
+
+        // Mulai swipe
+
+        function startSwipe(event) {
+
+            if (completed) return;
+
+            if (
+                event.pointerType === "mouse" &&
+                event.button !== 0
+            ) {
+                return;
+            }
+
+            dragging = true;
+
+            startX = event.clientX;
+
+            currentOffset = 0;
+
+            direction = getDirection();
+
+            swipeControl.classList.add("dragging");
+
+            try {
+
+                swipeControl.setPointerCapture(
+                    event.pointerId
+                );
+
+            } catch (error) {}
+
+        }
+
+
+        // Gerakan swipe
+
+        function moveSwipe(event) {
+
+            if (!dragging) return;
+
+            const max = getMaxOffset();
+
+            const distance =
+                (event.clientX - startX) * direction;
+
+            currentOffset = Math.max(
+                0,
+                Math.min(max, distance)
+            );
+
+            knob.style.transform =
+                `translateX(${currentOffset * direction}px)`;
+
+        }
+
+
+        // Selesaikan swipe
+
+        function endSwipe() {
+
+            if (!dragging) return;
+
+            dragging = false;
+
+            swipeControl.classList.remove("dragging");
+
+            const max = getMaxOffset();
+
+            if (
+                max > 0 &&
+                currentOffset >= max * CONFIG.SWIPE_THRESHOLD
+            ) {
+
+                completed = true;
+
+                knob.style.transform =
+                    `translateX(${max * direction}px)`;
+
+                swipeControl.classList.add("done");
+
+                setTimeout(() => {
+
+                    openChat();
+
+                }, CONFIG.SWIPE_ANIMATION);
+
+            } else {
+
+                currentOffset = 0;
+
+                knob.style.transform = "translateX(0)";
+
+            }
+
+        }
+
+
+        // Pointer events
+
+        swipeControl.addEventListener(
+            "pointerdown",
+            startSwipe
+        );
+
+        swipeControl.addEventListener(
+            "pointermove",
+            moveSwipe
+        );
+
+        swipeControl.addEventListener(
+            "pointerup",
+            endSwipe
+        );
+
+        swipeControl.addEventListener(
+            "pointercancel",
+            endSwipe
+        );
+
+
+        // Dukungan keyboard
+
+        swipeControl.addEventListener("keydown", (event) => {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                openChat();
+
+            }
+
         });
+
+    }
+
 }
 
-// Coba autoplay saat halaman dibuka.
-startMusic();
 
-// Fallback tanpa tombol dan tanpa notifikasi website.
-document.addEventListener("click", startMusic);
-document.addEventListener("touchstart", startMusic);
-document.addEventListener("keydown", startMusic);
+// ==========================================
+// BACKGROUND MUSIC
+// ==========================================
+
+(function initBackgroundMusic() {
+
+    const music = backgroundMusic;
+
+    if (!music) return;
+
+    music.loop = true;
+
+    music.volume = CONFIG.MUSIC_VOLUME;
+
+    music.preload = "auto";
+
+
+    let musicStarted = false;
+
+
+    // Memulai musik
+
+    function playMusic() {
+
+        if (musicStarted && !music.paused) {
+            return;
+        }
+
+        const promise = music.play();
+
+        if (promise !== undefined) {
+
+            promise.then(() => {
+
+                musicStarted = true;
+
+                removeMusicListeners();
+
+            }).catch(() => {
+
+                // Autoplay mungkin diblokir browser.
+                // Musik akan dicoba kembali setelah interaksi.
+
+            });
+
+        }
+
+    }
+
+
+    // Hapus listener setelah musik berhasil diputar
+
+    function removeMusicListeners() {
+
+        document.removeEventListener(
+            "pointerdown",
+            playMusic
+        );
+
+        document.removeEventListener(
+            "touchstart",
+            playMusic
+        );
+
+        document.removeEventListener(
+            "keydown",
+            playMusic
+        );
+
+    }
+
+
+    // Percobaan autoplay ketika website dibuka
+
+    playMusic();
+
+
+    // Percobaan ulang setelah interaksi pertama
+
+    document.addEventListener(
+        "pointerdown",
+        playMusic
+    );
+
+    document.addEventListener(
+        "touchstart",
+        playMusic
+    );
+
+    document.addEventListener(
+        "keydown",
+        playMusic
+    );
+
+
+    // Coba melanjutkan musik ketika halaman aktif kembali
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (
+                document.visibilityState === "visible" &&
+                music.paused
+            ) {
+
+                playMusic();
+
+            }
+
+        }
+    );
 
 })();
+
 
 // ==========================================
 // BACKGROUND VIDEO
 // ==========================================
 
-const backgroundVideo = document.getElementById("backgroundVideo");
+(function initBackgroundVideo() {
 
-if (backgroundVideo) {
-backgroundVideo.muted = true;
-backgroundVideo.loop = true;
-backgroundVideo.playsInline = true;
+    const video = backgroundVideo;
 
-backgroundVideo.play().catch(() => {
-    // Mengikuti kebijakan autoplay browser.
-});
+    if (!video) return;
 
-}
+    video.autoplay = true;
+
+    video.muted = true;
+
+    video.loop = true;
+
+    video.playsInline = true;
+
+    video.setAttribute("muted", "");
+
+    video.setAttribute("autoplay", "");
+
+    video.setAttribute("loop", "");
+
+    video.setAttribute("playsinline", "");
+
+
+    // Jalankan video
+
+    function playBackgroundVideo() {
+
+        if (video.paused) {
+
+            video.play().catch(() => {
+
+                // Browser mungkin menunda pemutaran video.
+
+            });
+
+        }
+
+    }
+
+
+    playBackgroundVideo();
+
+
+    // Coba kembali ketika halaman aktif
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (
+                document.visibilityState === "visible"
+            ) {
+
+                playBackgroundVideo();
+
+            }
+
+        }
+    );
+
+})();
+
 
 // ==========================================
-// RAFZVELTY BRANDING
+// PAGE INITIALIZATION
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    document.body.classList.add("loaded");
+
+    console.log("RAFZVELTY initialized.");
+
+});
+
+
+// ==========================================
+// CONSOLE BRANDING
 // ==========================================
 
 console.log(
-"%c RAFZVELTY ",
-"background:#071c2b;color:#55d6ff;padding:8px 16px;font-weight:bold;border-radius:6px;"
+    "%c RAFZVELTY ",
+    "background:#071c2b;color:#55d6ff;padding:10px 18px;font-size:16px;font-weight:bold;border-radius:8px;"
 );
 
-console.log("Build Ideas. Create Solutions.");
+console.log(
+    "%c Build Ideas. Create Solutions. ",
+    "color:#55d6ff;font-size:12px;"
+);
