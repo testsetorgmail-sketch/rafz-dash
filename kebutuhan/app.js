@@ -1,6 +1,6 @@
 // ==========================================
 // RAFZVELTY — MAIN APPLICATION
-// Version 6.0
+// Version 7.0
 // ==========================================
 
 "use strict";
@@ -35,7 +35,6 @@ const toast = document.getElementById("toast");
 // ==========================================
 
 function setMenu(open) {
-
     if (!menuToggle || !menuPanel || !scrim) return;
 
     menuToggle.classList.toggle("active", open);
@@ -49,43 +48,23 @@ function setMenu(open) {
 }
 
 if (menuToggle) {
-
     menuToggle.addEventListener("click", () => {
-
-        const isOpen = menuPanel.classList.contains("open");
-
-        setMenu(!isOpen);
-
+        setMenu(!menuPanel.classList.contains("open"));
     });
-
 }
 
 if (scrim) {
-
-    scrim.addEventListener("click", () => {
-        setMenu(false);
-    });
-
+    scrim.addEventListener("click", () => setMenu(false));
 }
 
 document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-        setMenu(false);
-    }
-
+    if (event.key === "Escape") setMenu(false);
 });
 
 if (menuPanel) {
-
     menuPanel.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", () => {
-            setMenu(false);
-        });
-
+        link.addEventListener("click", () => setMenu(false));
     });
-
 }
 
 // ==========================================
@@ -95,7 +74,6 @@ if (menuPanel) {
 let toastTimer;
 
 function showToast(message) {
-
     if (!toast) return;
 
     toast.textContent = message;
@@ -106,7 +84,6 @@ function showToast(message) {
     toastTimer = setTimeout(() => {
         toast.classList.remove("show");
     }, CONFIG.TOAST_DURATION);
-
 }
 
 // ==========================================
@@ -114,34 +91,28 @@ function showToast(message) {
 // ==========================================
 
 function openChat() {
-
     showToast("Opening RAFZ AI...");
-
     window.location.assign(CONFIG.CHAT_AI_URL);
-
 }
 
 function openSnapRafz() {
-
     showToast("Opening SnapRafz...");
-
     window.location.assign(CONFIG.SNAPRAFZ_URL);
-
 }
 
 // ==========================================
+// SWIPE CONTROL REGISTRY
+// ==========================================
+
+const swipeControllers = [];
+
+// ==========================================
 // UNIVERSAL SWIPE SYSTEM
-// RIGHT TO LEFT
-// RAFZ AI + SNAPRAFZ
 // ==========================================
 
 function initSwipeControl(options) {
 
-    const {
-        id,
-        destination,
-        label
-    } = options;
+    const { id, destination, label } = options;
 
     const control = document.getElementById(id);
 
@@ -163,12 +134,9 @@ function initSwipeControl(options) {
 
     let dragging = false;
     let completed = false;
-
     let activePointerId = null;
 
-    // --------------------------------------
-    // INITIAL STYLE
-    // --------------------------------------
+    let navigationTimer = null;
 
     control.style.touchAction = "none";
     control.style.userSelect = "none";
@@ -185,23 +153,16 @@ function initSwipeControl(options) {
         const controlRect = control.getBoundingClientRect();
         const knobRect = knob.getBoundingClientRect();
 
-        const style = getComputedStyle(control);
-
-        const paddingLeft = parseFloat(style.paddingLeft) || 0;
-        const paddingRight = parseFloat(style.paddingRight) || 0;
+        const sideGap = 7;
 
         maxOffset = Math.max(
             0,
-            controlRect.width -
-            knobRect.width -
-            paddingLeft -
-            paddingRight
+            controlRect.width - knobRect.width - (sideGap * 2)
         );
-
     }
 
     // --------------------------------------
-    // MOVE KNOB RIGHT TO LEFT
+    // MOVE KNOB
     // --------------------------------------
 
     function updatePosition(distance) {
@@ -215,24 +176,35 @@ function initSwipeControl(options) {
 
         knob.style.transform =
             `translateX(${-currentOffset}px)`;
-
     }
 
     // --------------------------------------
-    // RESET
+    // RESET SWIPE STATE
     // --------------------------------------
 
     function resetSwipe() {
 
+        clearTimeout(navigationTimer);
+
+        dragging = false;
+        completed = false;
+        activePointerId = null;
         currentOffset = 0;
+
+        control.classList.remove(
+            "dragging",
+            "done",
+            "completed",
+            "active"
+        );
 
         knob.style.transition =
             `transform ${CONFIG.RESET_ANIMATION}ms cubic-bezier(.2,.8,.2,1)`;
 
-        knob.style.transform = "translateX(0)";
+        knob.style.transform = "translateX(0px)";
 
-        control.classList.remove("dragging");
-        control.classList.remove("done");
+        // Jangan mengubah transform .swipe-arrow.
+        // CSS tetap mengatur arah panah.
 
     }
 
@@ -254,7 +226,6 @@ function initSwipeControl(options) {
         if (maxOffset <= 0) return;
 
         dragging = true;
-
         activePointerId = event.pointerId;
         startX = event.clientX;
 
@@ -267,7 +238,6 @@ function initSwipeControl(options) {
         } catch (error) {}
 
         event.preventDefault();
-
     }
 
     // --------------------------------------
@@ -280,13 +250,11 @@ function initSwipeControl(options) {
 
         if (event.pointerId !== activePointerId) return;
 
-        // RIGHT TO LEFT
         const distance = startX - event.clientX;
 
         updatePosition(distance);
 
         event.preventDefault();
-
     }
 
     // --------------------------------------
@@ -314,7 +282,6 @@ function initSwipeControl(options) {
 
             completed = true;
 
-            // Move knob completely to the left
             knob.style.transition =
                 `transform ${CONFIG.SWIPE_ANIMATION}ms ease`;
 
@@ -325,7 +292,7 @@ function initSwipeControl(options) {
 
             showToast(`Opening ${label}...`);
 
-            setTimeout(() => {
+            navigationTimer = setTimeout(() => {
                 destination();
             }, CONFIG.SWIPE_ANIMATION);
 
@@ -334,7 +301,6 @@ function initSwipeControl(options) {
             resetSwipe();
 
         }
-
     }
 
     // --------------------------------------
@@ -345,41 +311,21 @@ function initSwipeControl(options) {
 
         if (!dragging) return;
 
-        dragging = false;
-        activePointerId = null;
-
         resetSwipe();
-
     }
 
     // --------------------------------------
     // POINTER EVENTS
     // --------------------------------------
 
-    control.addEventListener(
-        "pointerdown",
-        startSwipe
-    );
+    control.addEventListener("pointerdown", startSwipe);
+    control.addEventListener("pointermove", moveSwipe);
+    control.addEventListener("pointerup", endSwipe);
+    control.addEventListener("pointercancel", cancelSwipe);
 
-    control.addEventListener(
-        "pointermove",
-        moveSwipe
-    );
-
-    control.addEventListener(
-        "pointerup",
-        endSwipe
-    );
-
-    control.addEventListener(
-        "pointercancel",
-        cancelSwipe
-    );
-
-    control.addEventListener(
-        "lostpointercapture",
-        cancelSwipe
-    );
+    control.addEventListener("lostpointercapture", () => {
+        if (dragging) cancelSwipe();
+    });
 
     // --------------------------------------
     // KEYBOARD SUPPORT
@@ -397,11 +343,8 @@ function initSwipeControl(options) {
             if (completed) return;
 
             completed = true;
-
             destination();
-
         }
-
     });
 
     // --------------------------------------
@@ -410,13 +353,22 @@ function initSwipeControl(options) {
 
     window.addEventListener("resize", () => {
 
-        if (!dragging && !completed) {
-
+        if (!dragging) {
             calculateMaxOffset();
-            resetSwipe();
 
+            if (!completed) {
+                resetSwipe();
+            }
         }
+    });
 
+    // --------------------------------------
+    // REGISTER RESET FUNCTION
+    // --------------------------------------
+
+    swipeControllers.push({
+        id,
+        reset: resetSwipe
     });
 
     // --------------------------------------
@@ -424,41 +376,59 @@ function initSwipeControl(options) {
     // --------------------------------------
 
     calculateMaxOffset();
+    resetSwipe();
 
     console.log(`${label}: Swipe initialized.`);
-
 }
 
 // ==========================================
-// RAFZ AI SWIPE
-// RIGHT TO LEFT
-// ORIGINAL DESIGN
+// INITIALIZE RAFZ AI
 // ==========================================
 
 initSwipeControl({
-
     id: "swipeControl",
-
     destination: openChat,
-
     label: "RAFZ AI"
-
 });
 
 // ==========================================
-// SNAPRAFZ SWIPE
-// RIGHT TO LEFT
-// GREEN ACCENT
+// INITIALIZE SNAPRAFZ
 // ==========================================
 
 initSwipeControl({
-
     id: "snapSwipeControl",
-
     destination: openSnapRafz,
-
     label: "SnapRafz"
+});
 
+// ==========================================
+// RESET ALL SWIPE CONTROLS
+// ==========================================
+
+function resetAllSwipeControls() {
+
+    swipeControllers.forEach(controller => {
+        controller.reset();
+    });
+
+    console.log("All swipe controls have been reset.");
+}
+
+// ==========================================
+// RESET WHEN RETURNING TO DASHBOARD
+// ==========================================
+
+// Browser Back / Forward / BFCache
+window.addEventListener("pageshow", () => {
+    resetAllSwipeControls();
+});
+
+// When dashboard becomes visible again
+document.addEventListener("visibilitychange", () => {
+
+    if (document.visibilityState === "visible") {
+        resetAllSwipeControls();
+    }
 });
 
 // ==========================================
@@ -485,10 +455,7 @@ initSwipeControl({
 
         if (!video.paused) return;
 
-        video.play().catch(() => {
-            // Autoplay may be restricted by browser.
-        });
-
+        video.play().catch(() => {});
     }
 
     playVideo();
@@ -498,7 +465,6 @@ initSwipeControl({
         if (document.visibilityState === "visible") {
             playVideo();
         }
-
     });
 
 })();
@@ -512,7 +478,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("loaded");
 
     console.log("RAFZVELTY initialized successfully.");
-
 });
 
 // ==========================================
@@ -533,46 +498,3 @@ console.log(
     "%c TWO TOOLS CONNECTED ",
     "background:#092d35;color:#35e99a;padding:7px 12px;font-weight:bold;border-radius:5px;"
 );
-// ==========================================
-// RESET SWIPE SAAT KEMBALI KE DASHBOARD
-// ==========================================
-
-function resetAllSwipeControls() {
-const controls = [
-"swipeControl",
-"snapSwipeControl"
-];
-
-controls.forEach(id => {
-    const control = document.getElementById(id);
-    if (!control) return;
-
-    const track = control.querySelector(".swipe-track");
-    const arrow = control.querySelector(".swipe-arrow");
-
-    if (track) {
-        track.style.transition = "transform 250ms ease";
-        track.style.transform = "translateX(0)";
-    }
-
-    if (arrow) {
-        arrow.style.transition = "transform 250ms ease";
-        arrow.style.transform = "translateX(0)";
-    }
-
-    control.classList.remove("completed", "active");
-});
-
-}
-
-// Saat dashboard dibuka kembali
-window.addEventListener("pageshow", () => {
-resetAllSwipeControls();
-});
-
-// Saat halaman kembali terlihat
-document.addEventListener("visibilitychange", () => {
-if (!document.hidden) {
-resetAllSwipeControls();
-}
-});
