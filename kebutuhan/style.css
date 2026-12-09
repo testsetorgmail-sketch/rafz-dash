@@ -1064,3 +1064,26 @@ z-index: 0;
     box-shadow: 0 0 3px #ff3333;
   }
 }
+/* FORCE RED MAINTENANCE STATUS */
+
+.tool-card .tool-status.maintenance {
+color: #ff3333 !important;
+font-weight: 700;
+}
+
+.tool-card .tool-status.maintenance i {
+background-color: #ff2222 !important;
+box-shadow: 0 0 8px #ff2222, 0 0 18px rgba(255, 34, 34, .8) !important;
+animation: redMaintenance 1.5s infinite;
+}
+
+@keyframes redMaintenance {
+0%, 100% {
+opacity: 1;
+box-shadow: 0 0 8px #ff2222, 0 0 18px rgba(255, 34, 34, .8);
+}
+50% {
+opacity: .45;
+box-shadow: 0 0 3px #ff2222;
+}
+}
