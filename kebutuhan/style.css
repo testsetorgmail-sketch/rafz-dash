@@ -1595,3 +1595,24 @@ max-width: 100%;
     font-size: 9px;
   }
 }
+/* RAFZVELTY SWIPE FIX */
+
+.swipe-control {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+.swipe-control.dragging {
+    cursor: grabbing;
+}
+
+.swipe-track {
+    touch-action: none;
+    will-change: transform;
+}
+
+.swipe-control.done {
+    pointer-events: none;
+}
