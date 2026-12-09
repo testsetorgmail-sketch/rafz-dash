@@ -951,3 +951,34 @@ scroll-behavior: auto !important;
 transition-duration: .01ms !important;
 }
 }
+/* VIDEO BACKGROUND */
+.video-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* DARK OVERLAY */
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 12, 25, 0.65);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* CONTENT POSITION */
+body {
+  position: relative;
+  background: transparent;
+}
