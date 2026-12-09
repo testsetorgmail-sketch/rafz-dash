@@ -14,7 +14,9 @@
   <meta name="twitter:image" content="https://rafzvelty.pages.dev/assets/rafzvelty-logo.png">  <!-- FAVICON -->  <link rel="icon" type="image/png" href="assets/rafzvelty-logo.png">  <!-- FONTS -->  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">  <!-- CSS -->  <link rel="stylesheet" href="style.css">
-</head><body>  <!-- VIDEO BACKGROUND -->  <div class="video-background" aria-hidden="true">
+</head><body>  <!-- BACKGROUND MUSIC -->  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music.m4a" type="audio/mp4">
+  </audio>  <!-- VIDEO BACKGROUND -->  <div class="video-background" aria-hidden="true">
     <video
       id="backgroundVideo"
       autoplay
@@ -173,7 +175,6 @@
   <div class="section-head">
 
     <div>
-
       <div class="intro-label">
         02 / QUICK ACCESS
       </div>
@@ -181,7 +182,6 @@
       <h2>
         Alat <span>RafzVelty.</span>
       </h2>
-
     </div>
 
     <div class="available">
@@ -198,7 +198,6 @@
 
       <span class="tool-icon">✳</span>
 
-      <!-- MAINTENANCE STATUS -->
       <span class="tool-status maintenance">
         <i></i> MAINTANCE
       </span>
@@ -272,5 +271,34 @@
 
   </footer>  <!-- TOAST -->  <div class="toast" id="toast">
     Atur alamat website Chat AI di <b>app.js</b> terlebih dahulu.
-  </div>  <!-- JAVASCRIPT -->  <script src="app.js"></script></body>
+  </div>  <!-- JAVASCRIPT -->  <script src="app.js"></script>  <!-- BACKGROUND MUSIC SCRIPT -->  <script>
+    const bgMusic = document.getElementById("bgMusic");
+
+    bgMusic.volume = 0.25;
+
+    let musicStarted = false;
+
+    function startBackgroundMusic() {
+      if (musicStarted) return;
+
+      bgMusic.play()
+        .then(() => {
+          musicStarted = true;
+          removeMusicListeners();
+        })
+        .catch(() => {
+          // Browser may require another user interaction.
+        });
+    }
+
+    function removeMusicListeners() {
+      document.removeEventListener("click", startBackgroundMusic);
+      document.removeEventListener("touchstart", startBackgroundMusic);
+      document.removeEventListener("keydown", startBackgroundMusic);
+    }
+
+    document.addEventListener("click", startBackgroundMusic);
+    document.addEventListener("touchstart", startBackgroundMusic);
+    document.addEventListener("keydown", startBackgroundMusic);
+  </script></body>
 </html>
