@@ -1410,3 +1410,139 @@ max-width: 100%;
   }
 
 }
+/* =====================================
+   RAFZ AI CARD - SWIPE CONTROL
+===================================== */
+
+.tool-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-info {
+    width: 100%;
+}
+
+#swipeControl {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 76px;
+
+    margin-top: 30px;
+    padding: 8px;
+
+    border: 1px solid rgba(84, 217, 237, 0.2);
+    border-radius: 50px;
+
+    background: rgba(5, 15, 32, 0.65);
+
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+
+    transition: border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+#swipeControl:active {
+    cursor: grabbing;
+}
+
+#swipeControl:hover {
+    border-color: rgba(84, 217, 237, 0.55);
+    background: rgba(15, 35, 60, 0.8);
+}
+
+#swipeControl .swipe-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 75%;
+
+    text-align: center;
+    white-space: nowrap;
+
+    color: #8fa7bd;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    pointer-events: none;
+}
+
+#swipeControl .swipe-track {
+    position: absolute;
+    left: 7px;
+    right: auto;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #54d9ed,
+        #398cff
+    );
+
+    box-shadow: 0 0 25px rgba(65, 177, 255, 0.35);
+
+    transition: box-shadow 0.3s ease;
+}
+
+#swipeControl .swipe-arrow {
+    color: #03101f;
+    font-size: 25px;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+#swipeControl.dragging {
+    border-color: #54d9ed;
+}
+
+#swipeControl.done {
+    border-color: #54d9ed;
+    background: rgba(35, 100, 140, 0.2);
+}
+
+#swipeControl.done .swipe-track {
+    box-shadow: 0 0 35px rgba(84, 217, 237, 0.6);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #swipeControl {
+        min-height: 70px;
+        margin-top: 25px;
+    }
+
+    #swipeControl .swipe-track {
+        width: 54px;
+        height: 54px;
+    }
+
+    #swipeControl .swipe-text {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+}
