@@ -2,11 +2,14 @@
 // RAFZVELTY — MAIN JAVASCRIPT
 // ==========================================
 
-// URL WEBSITE CHAT AI RAFZ AI
+// ==========================================
+// CONFIGURATION
+// ==========================================
+
 const CHAT_AI_URL = "https://rafzai-web.pages.dev/";
 
 // ==========================================
-// ELEMENTS
+// MENU ELEMENTS
 // ==========================================
 
 const toggle = document.getElementById("menuToggle");
@@ -15,7 +18,7 @@ const scrim = document.getElementById("scrim");
 const toast = document.getElementById("toast");
 
 // ==========================================
-// MENU NAVIGATION
+// MENU SYSTEM
 // ==========================================
 
 function setMenu(open) {
@@ -51,7 +54,7 @@ setMenu(false);
 
 let toastTimer;
 
-function showToast(message = "RAFZ AI belum tersedia.") {
+function showToast(message) {
 if (!toast) return;
 
 toast.textContent = message;
@@ -69,8 +72,8 @@ toast.classList.remove("show");
 // ==========================================
 
 function openChat() {
-if (!CHAT_AI_URL || CHAT_AI_URL.includes("GANTI-DENGAN")) {
-showToast("Link RAFZ AI belum dipasang.");
+if (!CHAT_AI_URL) {
+showToast("Link RAFZ AI belum tersedia.");
 return;
 }
 
@@ -82,15 +85,13 @@ const menuChat = document.getElementById("menuChat");
 if (menuChat) {
 menuChat.addEventListener("click", (event) => {
 event.preventDefault();
-
 setMenu(false);
 openChat();
-
 });
 }
 
 // ==========================================
-// SWIPE TO OPEN RAFZ AI
+// SWIPE CONTROL
 // ==========================================
 
 const slider = document.getElementById("swipeControl");
@@ -104,7 +105,10 @@ let offset = 0;
 let dragging = false;
 
 function getMaxOffset() {
-  return Math.max(0, slider.clientWidth - knob.offsetWidth - 14);
+  return Math.max(
+    0,
+    slider.clientWidth - knob.offsetWidth - 14
+  );
 }
 
 function begin(x) {
@@ -174,40 +178,53 @@ slider.addEventListener("keydown", (event) => {
 }
 
 // ==========================================
-// BACKGROUND MUSIC
+// BACKGROUND MUSIC SYSTEM
 // ==========================================
 
 const bgMusic = document.getElementById("bgMusic");
 
 if (bgMusic) {
-bgMusic.volume = 0.25;
+bgMusic.loop = true;
+bgMusic.volume = 0.35;
+bgMusic.preload = "auto";
 
 let musicStarted = false;
 
-function startBackgroundMusic() {
+function startMusic() {
 if (musicStarted) return;
 
-bgMusic.play()
-  .then(() => {
-    musicStarted = true;
+const playPromise = bgMusic.play();
 
-    document.removeEventListener("click", startBackgroundMusic);
-    document.removeEventListener("touchstart", startBackgroundMusic);
-    document.removeEventListener("keydown", startBackgroundMusic);
-  })
-  .catch(() => {
-    // Browser membutuhkan interaksi pengguna.
-  });
+if (playPromise !== undefined) {
+  playPromise
+    .then(() => {
+      musicStarted = true;
+
+      document.removeEventListener("click", startMusic);
+      document.removeEventListener("touchstart", startMusic);
+      document.removeEventListener("keydown", startMusic);
+      document.removeEventListener("scroll", startMusic);
+    })
+    .catch((error) => {
+      console.log("Background music:", error);
+    });
+}
 
 }
 
-document.addEventListener("click", startBackgroundMusic);
-document.addEventListener("touchstart", startBackgroundMusic);
-document.addEventListener("keydown", startBackgroundMusic);
+// Mulai musik setelah interaksi pertama pengguna
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+document.addEventListener("keydown", startMusic);
+document.addEventListener("scroll", startMusic, { passive: true });
+
+bgMusic.addEventListener("error", () => {
+console.error("Gagal memuat music.m4a. Periksa lokasi file.");
+});
 }
 
 // ==========================================
-// CONSOLE BRANDING
+// RAFZVELTY CONSOLE
 // ==========================================
 
 console.log(
