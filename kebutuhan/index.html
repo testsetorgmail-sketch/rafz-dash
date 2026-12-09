@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071c2b">  <!-- WEBSITE IDENTITY -->  <title>RafzVelty — Build Ideas. Create Solutions.</title>
+  <meta name="theme-color" content="#071c2b">  <title>RafzVelty — Build Ideas. Create Solutions.</title>
   <meta name="description" content="RafzVelty — personal digital hub for projects, tools, and AI.">  <!-- SOCIAL MEDIA PREVIEW -->  <meta property="og:type" content="website">
   <meta property="og:site_name" content="RafzVelty">
   <meta property="og:title" content="RafzVelty — Smart AI">
@@ -19,21 +19,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">  <!-- CSS -->  <link rel="stylesheet" href="style.css">
 </head><body>  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>  <header class="topbar"><a class="brand" href="#">
+  <div class="ambient ambient-two"></div>  <!-- HEADER -->  <header class="topbar"><a class="brand" href="#">
   <span class="brand-mark">
-    <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
+    <img
+      src="assets/rafzvelty-logo.png"
+      alt=""
+      onerror="this.remove();this.parentElement.classList.add('logo-fallback')"
+    >
   </span>
 
-  <span>Rafz<span class="brand-light">Velty</span></span>
+  <span class="brand-name">
+    Rafz<span class="brand-light">Velty</span>
+  </span>
 </a>
 
-<button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+<button
+  class="menu-toggle"
+  id="menuToggle"
+  aria-label="Buka menu"
+  aria-expanded="false"
+>
   <span></span>
   <span></span>
   <span></span>
 </button>
 
-  </header>  <nav class="menu-panel" id="menuPanel" aria-hidden="true"><div class="menu-heading">
+  </header>  <!-- NAVIGATION -->  <nav class="menu-panel" id="menuPanel" aria-hidden="true"><div class="menu-heading">
   NAVIGATION <span>01</span>
 </div>
 
@@ -60,7 +71,8 @@
   BUILD IDEAS. CREATE SOLUTIONS.
 </div>
 
-  </nav>  <div class="scrim" id="scrim"></div>  <main><section class="hero">
+  </nav>  <div class="scrim" id="scrim"></div>  <!-- MAIN -->  <main><!-- HERO -->
+<section class="hero">
 
   <div class="eyebrow">
     <span class="pulse"></span>
@@ -80,11 +92,12 @@
     tools, dan solusi berbasis teknologi.
   </p>
 
+  <!-- BANNER -->
   <div class="banner-frame">
 
     <img
       src="assets/rafztools-banner.jpg"
-      alt="Rafz Tools banner"
+      alt="RafzVelty banner"
       class="banner-img"
       onerror="this.style.display='none';document.getElementById('bannerFallback').style.display='grid'"
     >
@@ -112,6 +125,7 @@
 
   </div>
 
+  <!-- ABOUT -->
   <div class="intro-grid">
 
     <div class="intro-label">
@@ -147,6 +161,7 @@
 
 </section>
 
+<!-- QUICK ACCESS -->
 <section class="launch">
 
   <div class="section-head">
@@ -170,6 +185,7 @@
 
   </div>
 
+  <!-- RAFZ AI CARD -->
   <article class="tool-card">
 
     <div class="tool-top">
@@ -225,13 +241,19 @@
 
 </section>
 
-  </main>  <footer><a class="brand footer-brand" href="#">
+  </main>  <!-- FOOTER -->  <footer><a class="brand footer-brand" href="#">
 
   <span class="brand-mark">
-    <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
+    <img
+      src="assets/rafzvelty-logo.png"
+      alt=""
+      onerror="this.remove();this.parentElement.classList.add('logo-fallback')"
+    >
   </span>
 
-  <span>Rafz<span class="brand-light">Velty</span></span>
+  <span class="brand-name">
+    Rafz<span class="brand-light">Velty</span>
+  </span>
 
 </a>
 
@@ -239,7 +261,7 @@
   © 2026 RAFZVELTY · MADE WITH PURPOSE
 </span>
 
-  </footer>  <div class="toast" id="toast">
+  </footer>  <!-- TOAST -->  <div class="toast" id="toast">
     Atur alamat website Chat AI di <b>app.js</b> terlebih dahulu.
   </div>  <!-- JAVASCRIPT -->  <script src="app.js"></script></body>
 </html>
