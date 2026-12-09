@@ -1,6 +1,8 @@
 // ==========================================
-// RAFZVELTY — MAIN JAVASCRIPT
+// RAFZVELTY — MAIN APPLICATION
 // ==========================================
+
+"use strict";
 
 // ==========================================
 // CONFIGURATION
@@ -9,12 +11,14 @@
 const CHAT_AI_URL = "https://rafzai-web.pages.dev/";
 
 // ==========================================
-// MENU ELEMENTS
+// DOM ELEMENTS
 // ==========================================
 
 const toggle = document.getElementById("menuToggle");
 const panel = document.getElementById("menuPanel");
 const scrim = document.getElementById("scrim");
+
+const menuChat = document.getElementById("menuChat");
 const toast = document.getElementById("toast");
 
 // ==========================================
@@ -30,6 +34,8 @@ scrim.classList.toggle("show", open);
 
 toggle.setAttribute("aria-expanded", String(open));
 panel.setAttribute("aria-hidden", String(!open));
+
+document.body.classList.toggle("menu-open", open);
 }
 
 if (toggle && panel && scrim) {
@@ -45,6 +51,12 @@ document.addEventListener("keydown", (event) => {
 if (event.key === "Escape") {
 setMenu(false);
 }
+});
+
+panel.querySelectorAll('a[href^="#"]').forEach((link) => {
+link.addEventListener("click", () => {
+setMenu(false);
+});
 });
 }
 
@@ -64,34 +76,34 @@ clearTimeout(toastTimer);
 
 toastTimer = setTimeout(() => {
 toast.classList.remove("show");
-}, 3200);
+}, 3000);
 }
 
 // ==========================================
-// OPEN RAFZ AI
+// OPEN CHAT AI
 // ==========================================
 
 function openChat() {
 if (!CHAT_AI_URL) {
-showToast("Link RAFZ AI belum tersedia.");
+showToast("RAFZ AI belum tersedia.");
 return;
 }
 
 window.location.href = CHAT_AI_URL;
 }
 
-const menuChat = document.getElementById("menuChat");
-
 if (menuChat) {
 menuChat.addEventListener("click", (event) => {
 event.preventDefault();
+
 setMenu(false);
 openChat();
+
 });
 }
 
 // ==========================================
-// SWIPE CONTROL
+// SWIPE TO OPEN
 // ==========================================
 
 const slider = document.getElementById("swipeControl");
@@ -103,6 +115,7 @@ if (knob) {
 let startX = 0;
 let offset = 0;
 let dragging = false;
+let completed = false;
 
 function getMaxOffset() {
   return Math.max(
@@ -111,24 +124,28 @@ function getMaxOffset() {
   );
 }
 
-function begin(x) {
-  if (slider.classList.contains("done")) return;
+function begin(event) {
+  if (completed) return;
 
   dragging = true;
-  startX = x;
+  startX = event.clientX;
   offset = 0;
 
   slider.classList.add("dragging");
+
+  if (slider.setPointerCapture) {
+    slider.setPointerCapture(event.pointerId);
+  }
 }
 
-function move(x) {
+function move(event) {
   if (!dragging) return;
 
   const max = getMaxOffset();
 
   offset = Math.max(
     0,
-    Math.min(max, x - startX)
+    Math.min(max, event.clientX - startX)
   );
 
   knob.style.transform = `translateX(${offset}px)`;
@@ -143,6 +160,8 @@ function end() {
   const max = getMaxOffset();
 
   if (max > 0 && offset >= max * 0.72) {
+    completed = true;
+
     knob.style.transform = `translateX(${max}px)`;
     slider.classList.add("done");
 
@@ -152,23 +171,16 @@ function end() {
   }
 }
 
-slider.addEventListener("pointerdown", (event) => {
-  begin(event.clientX);
-
-  if (slider.setPointerCapture) {
-    slider.setPointerCapture(event.pointerId);
-  }
-});
-
-slider.addEventListener("pointermove", (event) => {
-  move(event.clientX);
-});
-
+slider.addEventListener("pointerdown", begin);
+slider.addEventListener("pointermove", move);
 slider.addEventListener("pointerup", end);
 slider.addEventListener("pointercancel", end);
 
 slider.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" || event.key === " ") {
+  if (
+    event.key === "Enter" ||
+    event.key === " "
+  ) {
     event.preventDefault();
     openChat();
   }
@@ -178,58 +190,80 @@ slider.addEventListener("keydown", (event) => {
 }
 
 // ==========================================
-// BACKGROUND MUSIC SYSTEM
+// HIDDEN BACKGROUND MUSIC
 // ==========================================
 
-const bgMusic = document.getElementById("bgMusic");
+(function backgroundMusic() {
+const music = document.getElementById("bgMusic");
 
-if (bgMusic) {
-bgMusic.loop = true;
-bgMusic.volume = 0.35;
-bgMusic.preload = "auto";
+if (!music) return;
 
-let musicStarted = false;
+music.loop = true;
+music.volume = 0.35;
+music.muted = false;
+music.preload = "auto";
+
+let isPlaying = false;
 
 function startMusic() {
-if (musicStarted) return;
+if (isPlaying) return;
 
-const playPromise = bgMusic.play();
+const playPromise = music.play();
 
-if (playPromise !== undefined) {
+if (playPromise) {
   playPromise
     .then(() => {
-      musicStarted = true;
+      isPlaying = true;
 
-      document.removeEventListener("click", startMusic);
-      document.removeEventListener("touchstart", startMusic);
-      document.removeEventListener("keydown", startMusic);
-      document.removeEventListener("scroll", startMusic);
+      removeListeners();
     })
-    .catch((error) => {
-      console.log("Background music:", error);
+    .catch(() => {
+      // Autoplay diblokir browser.
+      // Coba kembali saat interaksi berikutnya.
     });
 }
 
 }
 
-// Mulai musik setelah interaksi pertama pengguna
+function removeListeners() {
+document.removeEventListener("click", startMusic);
+document.removeEventListener("touchstart", startMusic);
+document.removeEventListener("keydown", startMusic);
+}
+
+// Coba putar otomatis saat halaman dibuka.
+startMusic();
+
+// Fallback tanpa tombol dan tanpa notifikasi.
 document.addEventListener("click", startMusic);
 document.addEventListener("touchstart", startMusic);
 document.addEventListener("keydown", startMusic);
-document.addEventListener("scroll", startMusic, { passive: true });
 
-bgMusic.addEventListener("error", () => {
-console.error("Gagal memuat music.m4a. Periksa lokasi file.");
+})();
+
+// ==========================================
+// BACKGROUND VIDEO
+// ==========================================
+
+const backgroundVideo = document.getElementById("backgroundVideo");
+
+if (backgroundVideo) {
+backgroundVideo.muted = true;
+backgroundVideo.loop = true;
+backgroundVideo.playsInline = true;
+
+backgroundVideo.play().catch(() => {
+// Video akan mengikuti kebijakan browser.
 });
 }
 
 // ==========================================
-// RAFZVELTY CONSOLE
+// RAFZVELTY BRANDING
 // ==========================================
 
 console.log(
 "%c RAFZVELTY ",
-"background:#071c2b;color:#55d6ff;padding:8px 14px;font-weight:bold;border-radius:6px;"
+"background:#071c2b;color:#55d6ff;padding:8px 16px;font-weight:bold;border-radius:6px;"
 );
 
 console.log("Build Ideas. Create Solutions.");
