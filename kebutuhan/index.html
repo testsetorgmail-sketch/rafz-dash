@@ -25,7 +25,6 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="RafzVelty Official Banner">
 
     <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +33,7 @@
     <meta name="twitter:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
 
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 
     <!-- ADDITIONAL CSS -->
     <style>
@@ -96,7 +95,7 @@
             margin-top: 28px;
         }
 
-        /* SNAPRAFZ STATUS */
+        /* SNAPRAFZ */
 
         .snap-status {
             display: flex;
@@ -117,8 +116,6 @@
             box-shadow: 0 0 12px rgba(53,233,154,.8);
         }
 
-        /* SNAPRAFZ ICON */
-
         .snap-icon {
             width: 84px;
             height: 84px;
@@ -135,8 +132,6 @@
             letter-spacing: -2px;
             box-shadow: 0 0 25px rgba(53,233,154,.12);
         }
-
-        /* SNAPRAFZ SWIPE */
 
         .snap-swipe-control {
             border-color: rgba(53,233,154,.3) !important;
@@ -167,7 +162,7 @@
             border-color: #35e99a !important;
         }
 
-        /* RAFZ QR GENERATOR */
+        /* RAFZ QR GENERATOR LOGO */
 
         .qr-icon {
             width: 84px;
@@ -175,20 +170,35 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
             border-radius: 22px;
-            background: linear-gradient(145deg,#252044,#101629);
-            border: 1px solid rgba(173,145,255,.35);
-            color: #ad91ff;
-            font-size: 43px;
-            font-weight: 700;
-            box-shadow: 0 0 25px rgba(153,120,255,.13);
+            background: linear-gradient(145deg,#10172b,#080d1b);
+            border: 1px solid rgba(84,217,237,.35);
+            box-shadow:
+                0 0 25px rgba(84,217,237,.13),
+                inset 0 0 18px rgba(84,217,237,.06);
+            transition: .35s ease;
+        }
+
+        .qr-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: inherit;
+        }
+
+        .qr-icon:hover {
+            transform: translateY(-4px) scale(1.04);
+            border-color: #54d9ed;
+            box-shadow: 0 0 30px rgba(84,217,237,.25);
         }
 
         .qr-status {
             display: flex;
             align-items: center;
             gap: 9px;
-            color: #ad91ff;
+            color: #54d9ed;
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 1.5px;
@@ -198,43 +208,44 @@
             width: 9px;
             height: 9px;
             display: inline-block;
-            background: #ad91ff;
+            background: #54d9ed;
             border-radius: 50%;
-            box-shadow: 0 0 12px rgba(173,145,255,.8);
+            box-shadow: 0 0 12px rgba(84,217,237,.8);
         }
 
         .qr-swipe-control {
-            border-color: rgba(173,145,255,.35) !important;
-            background: rgba(18,15,40,.78) !important;
+            border-color: rgba(84,217,237,.35) !important;
+            background: rgba(7,20,39,.78) !important;
             touch-action: none;
             cursor: grab;
         }
 
         .qr-swipe-control .swipe-track {
-            background: linear-gradient(135deg,#b18cff,#7655e9) !important;
-            box-shadow: 0 0 22px rgba(153,120,255,.3) !important;
+            background: linear-gradient(135deg,#54d9ed,#328aff) !important;
+            box-shadow: 0 0 22px rgba(84,217,237,.3) !important;
         }
 
         .qr-swipe-control .swipe-arrow {
-            color: #17102b !important;
+            color: #041525 !important;
         }
 
         .qr-swipe-control .swipe-text {
-            color: #d2c8ef;
+            color: #c4e9f2;
         }
 
         .qr-swipe-control.dragging {
-            border-color: #ad91ff !important;
+            border-color: #54d9ed !important;
             cursor: grabbing;
         }
 
         .qr-swipe-control.done {
-            border-color: #ad91ff !important;
+            border-color: #54d9ed !important;
         }
 
         /* RESPONSIVE */
 
         @media (max-width: 480px) {
+
             .music-button {
                 right: 14px;
                 bottom: 18px;
@@ -244,6 +255,12 @@
 
             .launch .tool-card + .tool-card {
                 margin-top: 25px;
+            }
+
+            .qr-icon,
+            .snap-icon {
+                width: 84px;
+                height: 84px;
             }
         }
 
@@ -278,6 +295,7 @@
     <header class="topbar">
 
         <a href="#home" class="brand">
+
             <div class="brand-mark">
                 <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
             </div>
@@ -285,6 +303,7 @@
             <span class="brand-name">
                 Rafz<span class="brand-light">Velty</span>
             </span>
+
         </a>
 
         <button
@@ -627,8 +646,13 @@
 
                 <div class="tool-top">
 
+                    <!-- NEW QR LOGO -->
+
                     <div class="qr-icon">
-                        ▦
+                        <img
+                            src="assets/rafzqr-logo.png"
+                            alt="RafzQrGenerator Logo"
+                        >
                     </div>
 
                     <span class="qr-status">
@@ -738,69 +762,12 @@
         aria-pressed="false"
     >
         <span class="music-icon">♫</span>
-        <span id="musicButtonText">PLAY MUSIC</span>
+        <span class="music-label">PLAY MUSIC</span>
     </button>
 
-    <!-- MUSIC CONTROL -->
+    <!-- APPLICATION SCRIPT -->
 
-    <script>
-        (() => {
-
-            const music = document.getElementById("bgMusic");
-            const button = document.getElementById("musicButton");
-            const buttonText = document.getElementById("musicButtonText");
-
-            if (!music || !button || !buttonText) return;
-
-            music.volume = 0.35;
-
-            button.addEventListener("click", async () => {
-
-                if (music.paused) {
-
-                    try {
-
-                        await music.play();
-
-                        buttonText.textContent = "PAUSE MUSIC";
-                        button.classList.add("playing");
-
-                        button.setAttribute("aria-label", "Pause music");
-                        button.setAttribute("aria-pressed", "true");
-
-                    } catch (error) {
-
-                        buttonText.textContent = "PLAY MUSIC";
-
-                    }
-
-                } else {
-
-                    music.pause();
-
-                    buttonText.textContent = "PLAY MUSIC";
-                    button.classList.remove("playing");
-
-                    button.setAttribute("aria-label", "Play music");
-                    button.setAttribute("aria-pressed", "false");
-
-                }
-
-            });
-
-            music.addEventListener("ended", () => {
-
-                buttonText.textContent = "PLAY MUSIC";
-                button.classList.remove("playing");
-                button.setAttribute("aria-pressed", "false");
-
-            });
-
-        })();
-    </script>
-
-    <!-- MAIN JAVASCRIPT -->
-    <script src="app.js?v=11" defer></script>
+    <script src="app.js?v=7"></script>
 
 </body>
 </html>
