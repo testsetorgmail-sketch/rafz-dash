@@ -1,263 +1,245 @@
 <!doctype html>
+
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071c2b">
-
-  <!-- WEBSITE IDENTITY -->
-  <title>RafzVelty — Build Ideas. Create Solutions.</title>
-  <meta name="description" content="RafzVelty — personal digital hub for projects, tools, and AI.">
-
-  <!-- WHATSAPP / SOCIAL MEDIA PREVIEW -->
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#071c2b">  <!-- WEBSITE IDENTITY -->  <title>RafzVelty — Build Ideas. Create Solutions.</title>
+  <meta name="description" content="RafzVelty — personal digital hub for projects, tools, and AI.">  <!-- SOCIAL MEDIA PREVIEW -->  <meta property="og:type" content="website">
   <meta property="og:site_name" content="RafzVelty">
   <meta property="og:title" content="RafzVelty — Smart AI">
   <meta property="og:description" content="Build Ideas. Create Solutions. Explore RafzVelty.">
-  <meta property="og:image" content="https://rafzvelty.pages.dev/.">
+  <meta property="og:image" content="https://rafzvelty.pages.dev/assets/rafzvelty-logo.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://DOMAIN-KAMU/">
-
-  <!-- TWITTER PREVIEW -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:url" content="https://rafzvelty.pages.dev/">  <!-- TWITTER PREVIEW -->  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RafzVelty">
   <meta name="twitter:description" content="Smart AI. Better Tomorrow.">
-  <meta name="twitter:image" content="https://rafzvelty.pages.dev/">
-
-  <!-- FONTS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image" content="https://rafzvelty.pages.dev/assets/rafzvelty-logo.png">  <!-- FAVICON -->  <link rel="icon" type="image/png" href="assets/rafzvelty-logo.png">  <!-- FONTS -->  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">  <!-- CSS -->  <link rel="stylesheet" href="style.css">
+</head><body>  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>  <header class="topbar"><a class="brand" href="#">
+  <span class="brand-mark">
+    <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
+  </span>
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
-</head>
+  <span>Rafz<span class="brand-light">Velty</span></span>
+</a>
 
-<body>
+<button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
 
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  </header>  <nav class="menu-panel" id="menuPanel" aria-hidden="true"><div class="menu-heading">
+  NAVIGATION <span>01</span>
+</div>
 
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-mark">RV</span>
-      <span>Rafz<span class="brand-light">Velty</span></span>
-    </a>
+<a class="menu-link" href="#" id="menuChat">
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </header>
+  <span class="menu-icon">✳</span>
 
-  <nav class="menu-panel" id="menuPanel" aria-hidden="true">
-    <div class="menu-heading">NAVIGATION <span>01</span></div>
+  <span>
+    <b>Chat AI</b>
+    <small>Open Rafz AI assistant</small>
+  </span>
 
-    <a class="menu-link" href="#" id="menuChat">
-      <span class="menu-icon">✳</span>
-      <span>
-        <b>Chat AI</b>
-        <small>Open Rafz AI assistant</small>
-      </span>
-      <i>↗</i>
-    </a>
+  <i>↗</i>
 
-    <div class="menu-soon">
-      <span class="soon-dot"></span>
-      Other features
-      <b>COMING SOON</b>
-    </div>
+</a>
 
-    <div class="menu-foot">BUILD IDEAS. CREATE SOLUTIONS.</div>
-  </nav>
+<div class="menu-soon">
+  <span class="soon-dot"></span>
+  Other features
+  <b>COMING SOON</b>
+</div>
 
-  <div class="scrim" id="scrim"></div>
+<div class="menu-foot">
+  BUILD IDEAS. CREATE SOLUTIONS.
+</div>
 
-  <main>
+  </nav>  <div class="scrim" id="scrim"></div>  <main><section class="hero">
 
-    <section class="hero">
-
-      <div class="eyebrow">
-        <span class="pulse"></span>
-        PERSONAL DIGITAL HUB
-        <span class="eyebrow-line"></span>
-        EST. 2026
-      </div>
-
-      <h1>
-        Build something<br>
-        <span>extraordinary.</span>
-      </h1>
-
-      <p class="hero-copy">
-        Selamat datang di <strong>RafzVelty</strong> —
-        ruang digital untuk ide, eksperimen, project website,
-        tools, dan solusi berbasis teknologi.
-      </p>
-
-      <div class="banner-frame">
-
-        <img
-          src="assets/rafztools-banner.jpg"
-          alt="Rafz Tools banner"
-          class="banner-img"
-          onerror="this.style.display='none';document.getElementById('bannerFallback').style.display='grid'"
-        >
-
-        <div class="banner-fallback" id="bannerFallback">
-
-          <div class="fallback-kicker">
-            DIGITAL TOOLS & RESOURCES
-          </div>
-
-          <div class="fallback-title">
-            RAFZ TOOLS
-          </div>
-
-          <div class="fallback-sub">
-            YOUR IDEAS. YOUR NEXT MOVE.
-          </div>
-
-          <div class="fallback-orbit orbit-a"></div>
-          <div class="fallback-orbit orbit-b"></div>
-
-        </div>
-
-        <div class="banner-glow"></div>
-
-      </div>
-
-      <div class="intro-grid">
-
-        <div class="intro-label">
-          01 / ABOUT
-        </div>
-
-        <div class="intro-content">
-
-          <h2>
-            Halo, saya <span>Rafz.</span>
-          </h2>
-
-          <p>
-            Saya tertarik pada dunia teknologi,
-            pengembangan website, desain digital,
-            dan pemanfaatan AI untuk menciptakan
-            berbagai solusi.
-          </p>
-
-          <p>
-            Website ini menjadi tempat untuk menampilkan
-            karya, project yang sedang dikembangkan,
-            serta tools yang bisa kamu gunakan.
-          </p>
-
-          <div class="signature">
-            Build Ideas. Create Solutions. Keep Innovating.
-          </div>
-
-        </div>
-      </div>
-
-    </section>
-
-    <section class="launch">
-
-      <div class="section-head">
-
-        <div>
-          <div class="intro-label">
-            02 / QUICK ACCESS
-          </div>
-
-          <h2>
-            Explore <span>RafzVelty.</span>
-          </h2>
-        </div>
-
-        <div class="available">
-          <i></i>
-          ONE TOOL AVAILABLE
-        </div>
-
-      </div>
-
-      <article class="tool-card">
-
-        <div class="tool-top">
-          <span class="tool-icon">✳</span>
-
-          <span class="tool-status">
-            <i></i> ONLINE
-          </span>
-        </div>
-
-        <div class="tool-info">
-
-          <div class="tool-tag">
-            AI ASSISTANT / 001
-          </div>
-
-          <h3>Rafz AI</h3>
-
-          <p>
-            Teman untuk bertanya, mencari ide,
-            dan membantu pekerjaan digital kamu.
-          </p>
-
-        </div>
-
-        <div
-          class="swipe-control"
-          id="swipeControl"
-          role="button"
-          tabindex="0"
-          aria-label="Geser dari kanan ke kiri untuk membuka Chat AI"
-        >
-
-          <span class="swipe-text">
-            GESER UNTUK MEMBUKA CHAT AI
-          </span>
-
-          <span class="swipe-track">
-            <span class="swipe-arrow">←</span>
-          </span>
-
-        </div>
-
-      </article>
-
-      <div class="coming-row">
-        <span>MORE EXPERIENCES</span>
-        <b>COMING SOON</b>
-        <span class="coming-line"></span>
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer>
-
-    <a class="brand footer-brand" href="#">
-      <span class="brand-mark">RV</span>
-      <span>Rafz<span class="brand-light">Velty</span></span>
-    </a>
-
-    <span>
-      © 2026 RAFZVELTY · MADE WITH PURPOSE
-    </span>
-
-  </footer>
-
-  <div class="toast" id="toast">
-    Atur alamat website Chat AI di <b>app.js</b> terlebih dahulu.
+  <div class="eyebrow">
+    <span class="pulse"></span>
+    PERSONAL DIGITAL HUB
+    <span class="eyebrow-line"></span>
+    EST. 2026
   </div>
 
-  <!-- JAVASCRIPT -->
-  <script src="app.js"></script>
+  <h1>
+    Build something<br>
+    <span>extraordinary.</span>
+  </h1>
 
-</body>
+  <p class="hero-copy">
+    Selamat datang di <strong>RafzVelty</strong> —
+    ruang digital untuk ide, eksperimen, project website,
+    tools, dan solusi berbasis teknologi.
+  </p>
+
+  <div class="banner-frame">
+
+    <img
+      src="assets/rafztools-banner.jpg"
+      alt="Rafz Tools banner"
+      class="banner-img"
+      onerror="this.style.display='none';document.getElementById('bannerFallback').style.display='grid'"
+    >
+
+    <div class="banner-fallback" id="bannerFallback">
+
+      <div class="fallback-kicker">
+        DIGITAL TOOLS & RESOURCES
+      </div>
+
+      <div class="fallback-title">
+        RAFZ TOOLS
+      </div>
+
+      <div class="fallback-sub">
+        YOUR IDEAS. YOUR NEXT MOVE.
+      </div>
+
+      <div class="fallback-orbit orbit-a"></div>
+      <div class="fallback-orbit orbit-b"></div>
+
+    </div>
+
+    <div class="banner-glow"></div>
+
+  </div>
+
+  <div class="intro-grid">
+
+    <div class="intro-label">
+      01 / ABOUT
+    </div>
+
+    <div class="intro-content">
+
+      <h2>
+        Halo, saya <span>Rafz.</span>
+      </h2>
+
+      <p>
+        Saya tertarik pada dunia teknologi,
+        pengembangan website, desain digital,
+        dan pemanfaatan AI untuk menciptakan
+        berbagai solusi.
+      </p>
+
+      <p>
+        Website ini menjadi tempat untuk menampilkan
+        karya, project yang sedang dikembangkan,
+        serta tools yang bisa kamu gunakan.
+      </p>
+
+      <div class="signature">
+        Build Ideas. Create Solutions. Keep Innovating.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="launch">
+
+  <div class="section-head">
+
+    <div>
+
+      <div class="intro-label">
+        02 / QUICK ACCESS
+      </div>
+
+      <h2>
+        Explore <span>RafzVelty.</span>
+      </h2>
+
+    </div>
+
+    <div class="available">
+      <i></i>
+      ONE TOOL AVAILABLE
+    </div>
+
+  </div>
+
+  <article class="tool-card">
+
+    <div class="tool-top">
+
+      <span class="tool-icon">✳</span>
+
+      <span class="tool-status">
+        <i></i> ONLINE
+      </span>
+
+    </div>
+
+    <div class="tool-info">
+
+      <div class="tool-tag">
+        AI ASSISTANT / 001
+      </div>
+
+      <h3>Rafz AI</h3>
+
+      <p>
+        Teman untuk bertanya, mencari ide,
+        dan membantu pekerjaan digital kamu.
+      </p>
+
+    </div>
+
+    <div
+      class="swipe-control"
+      id="swipeControl"
+      role="button"
+      tabindex="0"
+      aria-label="Geser dari kanan ke kiri untuk membuka Chat AI"
+    >
+
+      <span class="swipe-text">
+        GESER UNTUK MEMBUKA CHAT AI
+      </span>
+
+      <span class="swipe-track">
+        <span class="swipe-arrow">←</span>
+      </span>
+
+    </div>
+
+  </article>
+
+  <div class="coming-row">
+    <span>MORE EXPERIENCES</span>
+    <b>COMING SOON</b>
+    <span class="coming-line"></span>
+  </div>
+
+</section>
+
+  </main>  <footer><a class="brand footer-brand" href="#">
+
+  <span class="brand-mark">
+    <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
+  </span>
+
+  <span>Rafz<span class="brand-light">Velty</span></span>
+
+</a>
+
+<span>
+  © 2026 RAFZVELTY · MADE WITH PURPOSE
+</span>
+
+  </footer>  <div class="toast" id="toast">
+    Atur alamat website Chat AI di <b>app.js</b> terlebih dahulu.
+  </div>  <!-- JAVASCRIPT -->  <script src="app.js"></script></body>
 </html>
