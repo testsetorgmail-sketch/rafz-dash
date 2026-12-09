@@ -53,7 +53,7 @@ opacity: .16;
 background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
 }
 
-/* AMBIENT BACKGROUND */
+/* AMBIENT */
 
 .ambient {
 position: fixed;
@@ -92,11 +92,12 @@ transform: translateY(40px) scale(1.2);
 /* HEADER */
 
 .topbar {
-height: 120px;
-padding: 0 5%;
+min-height: 100px;
+padding: 16px 5%;
 display: flex;
 align-items: center;
 justify-content: space-between;
+gap: 15px;
 border-bottom: 1px solid var(--border);
 background: rgba(5, 12, 25, .72);
 backdrop-filter: blur(24px);
@@ -105,33 +106,42 @@ position: relative;
 z-index: 20;
 }
 
+/* BRAND */
+
 .brand {
 display: inline-flex;
 align-items: center;
-gap: 15px;
+gap: 12px;
+min-width: 0;
 text-decoration: none;
 color: var(--text);
+font-family: 'Space Grotesk', sans-serif;
 font-size: 25px;
 font-weight: 800;
 letter-spacing: -1px;
-font-family: 'Space Grotesk', sans-serif;
+white-space: nowrap;
+}
+
+.brand-name {
+display: inline-block;
+line-height: 1.2;
 }
 
 .brand-light {
 color: var(--cyan);
 }
 
-/* LOGO IMAGE */
+/* LOGO */
 
 .brand-mark {
-width: 61px;
-height: 61px;
+width: 54px;
+height: 54px;
+min-width: 54px;
 flex-shrink: 0;
 overflow: hidden;
-display: flex;
-align-items: center;
-justify-content: center;
-border-radius: 19px;
+display: grid;
+place-items: center;
+border-radius: 17px;
 border: 1px solid rgba(84, 217, 237, .25);
 background: rgba(10, 25, 48, .85);
 box-shadow:
@@ -143,16 +153,32 @@ inset 0 0 15px rgba(84, 217, 237, .08);
 width: 100%;
 height: 100%;
 display: block;
-object-fit: cover;
+object-fit: contain;
 border-radius: inherit;
+}
+
+/* LOGO FALLBACK */
+
+.brand-mark.logo-fallback::before {
+content: "RV";
+font-family: 'Space Grotesk', sans-serif;
+font-size: 23px;
+font-weight: 700;
+letter-spacing: -2px;
+background: linear-gradient(135deg, #54d9ed, #328aff, #9565ff);
+background-clip: text;
+-webkit-background-clip: text;
+color: transparent;
 }
 
 /* MENU BUTTON */
 
 .menu-toggle {
-width: 62px;
-height: 62px;
-border-radius: 20px;
+width: 56px;
+height: 56px;
+min-width: 56px;
+flex-shrink: 0;
+border-radius: 18px;
 border: 1px solid var(--border);
 background: rgba(255,255,255,.035);
 display: flex;
@@ -193,7 +219,7 @@ transform: translateY(-9px) rotate(-45deg);
 
 .menu-panel {
 position: fixed;
-top: 100px;
+top: 115px;
 right: 5%;
 width: min(390px, 90%);
 padding: 25px;
@@ -575,8 +601,7 @@ max-width: 650px;
 padding: 32px;
 border-radius: 26px;
 border: 1px solid rgba(128,173,255,.17);
-background:
-linear-gradient(140deg, rgba(20,40,72,.8), rgba(8,17,34,.8));
+background: linear-gradient(140deg, rgba(20,40,72,.8), rgba(8,17,34,.8));
 backdrop-filter: blur(20px);
 -webkit-backdrop-filter: blur(20px);
 box-shadow: 0 25px 70px rgba(0,0,0,.18);
@@ -727,6 +752,7 @@ font-size: 20px;
 .footer-brand .brand-mark {
 width: 43px;
 height: 43px;
+min-width: 43px;
 border-radius: 13px;
 }
 
@@ -772,23 +798,29 @@ color: var(--cyan);
 @media (max-width: 700px) {
 
 .topbar {
-height: 120px;
-padding: 0 5%;
+min-height: 100px;
+padding: 16px 5%;
 }
 
 .brand {
-font-size: 23px;
-gap: 12px;
+font-size: 22px;
+gap: 10px;
 }
 
 .brand-mark {
-width: 61px;
-height: 61px;
+width: 54px;
+height: 54px;
+min-width: 54px;
 }
 
 .menu-toggle {
-width: 62px;
-height: 62px;
+width: 54px;
+height: 54px;
+min-width: 54px;
+}
+
+.menu-panel {
+top: 110px;
 }
 
 main {
@@ -879,6 +911,35 @@ footer > span {
 font-size: 8px;
 }
 }
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+.brand {
+font-size: 19px;
+gap: 8px;
+}
+
+.brand-mark {
+width: 46px;
+height: 46px;
+min-width: 46px;
+}
+
+.menu-toggle {
+width: 50px;
+height: 50px;
+min-width: 50px;
+}
+
+.eyebrow {
+font-size: 9px;
+letter-spacing: 1.5px;
+}
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 *,
