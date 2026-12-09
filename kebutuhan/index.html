@@ -1,901 +1,806 @@
-<!DOCTYPE html><html lang="id"><head>
+<!DOCTYPE html>
+<html lang="id">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050b17"><title>RafzVelty — Build Ideas. Create Solutions.</title>
+    <meta name="theme-color" content="#050b17">
 
-<meta name="description" content="RafzVelty — Personal digital hub for projects, tools, technology, and creative solutions.">
+    <title>RafzVelty — Build Ideas. Create Solutions.</title>
 
-<!-- WEBSITE IDENTITY -->
-<link rel="icon" type="image/png" href="assets/rafzvelty-logo.png">
-<link rel="apple-touch-icon" href="assets/rafzvelty-logo.png">
+    <meta name="description" content="RafzVelty — Personal digital hub for projects, tools, technology, and creative solutions.">
 
-<link rel="canonical" href="https://rafzvelty.pages.dev/">
+    <!-- WEBSITE IDENTITY -->
+    <link rel="icon" type="image/png" href="assets/rafzvelty-logo.png">
+    <link rel="apple-touch-icon" href="assets/rafzvelty-logo.png">
+    <link rel="canonical" href="https://rafzvelty.pages.dev/">
 
-<!-- OPEN GRAPH -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="RafzVelty">
-<meta property="og:title" content="RafzVelty — Build Ideas. Create Solutions.">
-<meta property="og:description" content="A personal digital hub for projects, technology, creative ideas, and innovative solutions.">
-<meta property="og:url" content="https://rafzvelty.pages.dev/">
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RafzVelty">
+    <meta property="og:title" content="RafzVelty — Build Ideas. Create Solutions.">
+    <meta property="og:description" content="A personal digital hub for projects, technology, creative ideas, and innovative solutions.">
+    <meta property="og:url" content="https://rafzvelty.pages.dev/">
+    <meta property="og:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
+    <meta property="og:image:secure_url" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RafzVelty Official Banner">
 
-<meta property="og:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
-<meta property="og:image:secure_url" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RafzVelty Official Banner">
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RafzVelty — Build Ideas. Create Solutions.">
+    <meta name="twitter:description" content="Explore projects, digital tools, technology, and creative solutions.">
+    <meta name="twitter:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
 
-<!-- TWITTER -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RafzVelty — Build Ideas. Create Solutions.">
-<meta name="twitter:description" content="Explore projects, digital tools, technology, and creative solutions.">
-<meta name="twitter:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="style.css?v=9">
 
-<!-- MAIN CSS -->
-<link rel="stylesheet" href="style.css?v=8">
+    <!-- ADDITIONAL CSS -->
+    <style>
 
-<!-- ADDITIONAL CSS -->
-<style>
-
-    /* =====================================
-       MUSIC BUTTON
-    ===================================== */
-
-    .music-button {
-        position: fixed;
-        right: 20px;
-        bottom: 25px;
-        z-index: 110;
-
-        display: flex;
-        align-items: center;
-        gap: 10px;
-
-        padding: 13px 19px;
-
-        border: 1px solid rgba(84,217,237,.35);
-        border-radius: 50px;
-
-        background: rgba(7,20,39,.88);
-        color: #dffaff;
-
-        font-family: 'DM Sans', sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1.2px;
-
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-
-        box-shadow: 0 8px 30px rgba(0,0,0,.35);
-
-        cursor: pointer;
-        transition: .3s ease;
-    }
-
-    .music-button:hover {
-        border-color: #54d9ed;
-        transform: translateY(-3px);
-    }
-
-    .music-button .music-icon {
-        font-size: 17px;
-        color: #54d9ed;
-    }
-
-    .music-button.playing .music-icon {
-        animation: musicPulse 1s infinite alternate;
-    }
-
-    @keyframes musicPulse {
-        from {
-            transform: scale(1);
-            opacity: .65;
-        }
-
-        to {
-            transform: scale(1.25);
-            opacity: 1;
-        }
-    }
-
-
-    /* =====================================
-       TOOL CARD SPACING
-    ===================================== */
-
-    .launch .tool-card + .tool-card {
-        margin-top: 28px;
-    }
-
-
-    /* =====================================
-       SNAPRAFZ STATUS
-    ===================================== */
-
-    .snap-status {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-
-        color: #35e99a;
-
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-    }
-
-    .snap-status i {
-        width: 9px;
-        height: 9px;
-
-        display: inline-block;
-
-        background: #35e99a;
-        border-radius: 50%;
-
-        box-shadow: 0 0 12px rgba(53,233,154,.8);
-    }
-
-
-    /* =====================================
-       SNAPRAFZ ICON
-    ===================================== */
-
-    .snap-icon {
-        width: 84px;
-        height: 84px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 22px;
-
-        background: linear-gradient(
-            145deg,
-            #092d35,
-            #071a2d
-        );
-
-        border: 1px solid rgba(53,233,154,.3);
-
-        color: #48e9a4;
-
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: -2px;
-
-        box-shadow: 0 0 25px rgba(53,233,154,.12);
-    }
-
-
-    /* =====================================
-       SNAPRAFZ SWIPE
-    ===================================== */
-
-    .snap-swipe-control {
-        border-color: rgba(53,233,154,.3) !important;
-
-        background: rgba(3,18,34,.75) !important;
-
-        touch-action: none;
-        cursor: grab;
-    }
-
-    .snap-swipe-control .swipe-track {
-        background: linear-gradient(
-            135deg,
-            #35e99a,
-            #16b978
-        ) !important;
-
-        box-shadow: 0 0 22px rgba(53,233,154,.25) !important;
-    }
-
-    .snap-swipe-control .swipe-arrow {
-        color: #03251a !important;
-    }
-
-    .snap-swipe-control .swipe-text {
-        color: #b8d4d8;
-    }
-
-    .snap-swipe-control.dragging {
-        border-color: #35e99a !important;
-        cursor: grabbing;
-    }
-
-    .snap-swipe-control.done {
-        border-color: #35e99a !important;
-    }
-
-
-    /* =====================================
-       RESPONSIVE
-    ===================================== */
-
-    @media (max-width: 480px) {
+        /* MUSIC BUTTON */
 
         .music-button {
-            right: 14px;
-            bottom: 18px;
-            padding: 11px 15px;
-            font-size: 10px;
+            position: fixed;
+            right: 20px;
+            bottom: 25px;
+            z-index: 110;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 19px;
+            border: 1px solid rgba(84,217,237,.35);
+            border-radius: 50px;
+            background: rgba(7,20,39,.88);
+            color: #dffaff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 8px 30px rgba(0,0,0,.35);
+            cursor: pointer;
+            transition: .3s ease;
         }
+
+        .music-button:hover {
+            border-color: #54d9ed;
+            transform: translateY(-3px);
+        }
+
+        .music-button .music-icon {
+            font-size: 17px;
+            color: #54d9ed;
+        }
+
+        .music-button.playing .music-icon {
+            animation: musicPulse 1s infinite alternate;
+        }
+
+        @keyframes musicPulse {
+            from {
+                transform: scale(1);
+                opacity: .65;
+            }
+            to {
+                transform: scale(1.25);
+                opacity: 1;
+            }
+        }
+
+        /* TOOL CARD SPACING */
 
         .launch .tool-card + .tool-card {
-            margin-top: 25px;
+            margin-top: 28px;
         }
 
-    }
+        /* SNAPRAFZ STATUS */
 
-</style>
+        .snap-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #35e99a;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
 
-</head><body><!-- BACKGROUND VIDEO -->
+        .snap-status i {
+            width: 9px;
+            height: 9px;
+            display: inline-block;
+            background: #35e99a;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(53,233,154,.8);
+        }
 
-<div class="video-background" aria-hidden="true">
+        /* SNAPRAFZ ICON */
 
-    <video
-        id="backgroundVideo"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="assets/background-poster.jpg"
-    >
+        .snap-icon {
+            width: 84px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: linear-gradient(145deg,#092d35,#071a2d);
+            border: 1px solid rgba(53,233,154,.3);
+            color: #48e9a4;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            box-shadow: 0 0 25px rgba(53,233,154,.12);
+        }
 
-        <source src="assets/background.mp4" type="video/mp4">
+        /* SNAPRAFZ SWIPE */
 
-    </video>
+        .snap-swipe-control {
+            border-color: rgba(53,233,154,.3) !important;
+            background: rgba(3,18,34,.75) !important;
+            touch-action: none;
+            cursor: grab;
+        }
 
-</div>
+        .snap-swipe-control .swipe-track {
+            background: linear-gradient(135deg,#35e99a,#16b978) !important;
+            box-shadow: 0 0 22px rgba(53,233,154,.25) !important;
+        }
 
-<div class="video-overlay"></div>
+        .snap-swipe-control .swipe-arrow {
+            color: #03251a !important;
+        }
 
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
+        .snap-swipe-control .swipe-text {
+            color: #b8d4d8;
+        }
 
+        .snap-swipe-control.dragging {
+            border-color: #35e99a !important;
+            cursor: grabbing;
+        }
 
-<!-- HEADER -->
+        .snap-swipe-control.done {
+            border-color: #35e99a !important;
+        }
 
-<header class="topbar">
+        /* RAFZ QR GENERATOR */
 
-    <a href="#home" class="brand">
+        .qr-icon {
+            width: 84px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: linear-gradient(145deg,#252044,#101629);
+            border: 1px solid rgba(173,145,255,.35);
+            color: #ad91ff;
+            font-size: 43px;
+            font-weight: 700;
+            box-shadow: 0 0 25px rgba(153,120,255,.13);
+        }
 
-        <div class="brand-mark">
-            <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
-        </div>
+        .qr-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #ad91ff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
 
-        <span class="brand-name">
-            Rafz<span class="brand-light">Velty</span>
-        </span>
+        .qr-status i {
+            width: 9px;
+            height: 9px;
+            display: inline-block;
+            background: #ad91ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(173,145,255,.8);
+        }
 
-    </a>
+        .qr-swipe-control {
+            border-color: rgba(173,145,255,.35) !important;
+            background: rgba(18,15,40,.78) !important;
+            touch-action: none;
+            cursor: grab;
+        }
 
-    <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Buka menu"
-        aria-expanded="false"
-        aria-controls="menuPanel"
-    >
+        .qr-swipe-control .swipe-track {
+            background: linear-gradient(135deg,#b18cff,#7655e9) !important;
+            box-shadow: 0 0 22px rgba(153,120,255,.3) !important;
+        }
 
-        <span></span>
-        <span></span>
-        <span></span>
+        .qr-swipe-control .swipe-arrow {
+            color: #17102b !important;
+        }
 
-    </button>
+        .qr-swipe-control .swipe-text {
+            color: #d2c8ef;
+        }
 
-</header>
+        .qr-swipe-control.dragging {
+            border-color: #ad91ff !important;
+            cursor: grabbing;
+        }
 
+        .qr-swipe-control.done {
+            border-color: #ad91ff !important;
+        }
 
-<!-- MENU SCRIM -->
+        /* RESPONSIVE */
 
-<div class="scrim" id="scrim"></div>
+        @media (max-width: 480px) {
+            .music-button {
+                right: 14px;
+                bottom: 18px;
+                padding: 11px 15px;
+                font-size: 10px;
+            }
 
+            .launch .tool-card + .tool-card {
+                margin-top: 25px;
+            }
+        }
 
-<!-- NAVIGATION -->
+    </style>
+</head>
 
-<nav class="menu-panel" id="menuPanel" aria-hidden="true">
+<body>
 
-    <div class="menu-heading">
-        NAVIGATION
-        <span>RAFZVELTY</span>
+    <!-- BACKGROUND VIDEO -->
+
+    <div class="video-background" aria-hidden="true">
+        <video
+            id="backgroundVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="assets/background-poster.jpg"
+        >
+            <source src="assets/background.mp4" type="video/mp4">
+        </video>
     </div>
 
+    <div class="video-overlay"></div>
 
-    <a href="#home" class="menu-link">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-        <div class="menu-icon">⌂</div>
+    <!-- HEADER -->
 
-        <div>
-            <b>Home</b>
-            <small>Back to homepage</small>
-        </div>
+    <header class="topbar">
 
-        <i>↗</i>
-
-    </a>
-
-    <br>
-
-
-    <a href="#about" class="menu-link">
-
-        <div class="menu-icon">◈</div>
-
-        <div>
-            <b>About</b>
-            <small>Discover RafzVelty</small>
-        </div>
-
-        <i>↗</i>
-
-    </a>
-
-    <br>
-
-
-    <a href="#tools" class="menu-link">
-
-        <div class="menu-icon">⌘</div>
-
-        <div>
-            <b>Digital Tools</b>
-            <small>Explore available tools</small>
-        </div>
-
-        <i>↗</i>
-
-    </a>
-
-    <br>
-
-
-    <a href="https://rafzai-web.pages.dev/" class="menu-link">
-
-        <div class="menu-icon">✦</div>
-
-        <div>
-            <b>RAFZ AI</b>
-            <small>Open AI assistant</small>
-        </div>
-
-        <i>↗</i>
-
-    </a>
-
-    <br>
-
-
-    <a
-        href="https://rafzzsnapp.vercel.app/#cara"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="menu-link"
-    >
-
-        <div class="menu-icon">↓</div>
-
-        <div>
-            <b>SnapRafz</b>
-            <small>TikTok Video Downloader</small>
-        </div>
-
-        <i>↗</i>
-
-    </a>
-
-
-    <div class="menu-soon">
-
-        <span class="soon-dot"></span>
-
-        More tools coming soon
-
-        <b>COMING SOON</b>
-
-    </div>
-
-
-    <div class="menu-foot">
-        BUILD IDEAS. CREATE SOLUTIONS.
-    </div>
-
-</nav>
-
-
-<!-- MAIN CONTENT -->
-
-<main>
-
-
-    <!-- HERO -->
-
-    <section class="hero" id="home">
-
-        <div class="eyebrow">
-
-            <span class="pulse"></span>
-
-            PERSONAL DIGITAL HUB
-
-            <span class="eyebrow-line"></span>
-
-        </div>
-
-
-        <h1>
-            Build Ideas.<br>
-            <span>Create Solutions.</span>
-        </h1>
-
-
-        <p class="hero-copy">
-
-            Welcome to <strong>RafzVelty</strong>,
-            a digital space for creativity, technology,
-            projects, and innovation.
-
-        </p>
-
-
-        <!-- HERO BANNER -->
-
-        <div class="banner-frame">
-
-            <img
-                class="banner-img"
-                src="assets/rafztools-banner.jpg"
-                alt="RafzVelty Banner"
-                loading="eager"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
-            >
-
-
-            <div class="banner-fallback">
-
-                <div class="orbit-a fallback-orbit"></div>
-                <div class="orbit-b fallback-orbit"></div>
-
-                <div>
-
-                    <div class="fallback-kicker">
-                        WELCOME TO
-                    </div>
-
-                    <div class="fallback-title">
-                        RafzVelty
-                    </div>
-
-                    <div class="fallback-sub">
-                        BUILD IDEAS. CREATE SOLUTIONS.
-                    </div>
-
-                </div>
-
+        <a href="#home" class="brand">
+            <div class="brand-mark">
+                <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
             </div>
 
+            <span class="brand-name">
+                Rafz<span class="brand-light">Velty</span>
+            </span>
+        </a>
 
-            <div class="banner-glow"></div>
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            aria-controls="menuPanel"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
+    </header>
+
+    <!-- MENU SCRIM -->
+
+    <div class="scrim" id="scrim"></div>
+
+    <!-- NAVIGATION -->
+
+    <nav class="menu-panel" id="menuPanel" aria-hidden="true">
+
+        <div class="menu-heading">
+            NAVIGATION
+            <span>RAFZVELTY</span>
         </div>
 
-    </section>
-
-
-    <!-- ABOUT -->
-
-    <section class="intro-grid" id="about">
-
-        <div class="intro-label">
-            01 / ABOUT
-        </div>
-
-
-        <div class="intro-content">
-
-            <h2>
-                Beyond the <span>ordinary.</span>
-            </h2>
-
-
-            <p>
-
-                RafzVelty is a personal digital hub
-                built to bring ideas into reality
-                through technology, creativity,
-                and innovation.
-
-            </p>
-
-
-            <p>
-
-                Exploring possibilities.
-                Building experiences.
-                Creating something meaningful.
-
-            </p>
-
-
-            <div class="signature">
-                RAFZVELTY — DIGITAL INNOVATION
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- DIGITAL TOOLS -->
-
-    <section class="launch" id="tools">
-
-
-        <!-- SECTION HEADER -->
-
-        <div class="section-head">
-
+        <a href="#home" class="menu-link">
+            <div class="menu-icon">⌂</div>
             <div>
+                <b>Home</b>
+                <small>Back to homepage</small>
+            </div>
+            <i>↗</i>
+        </a>
 
-                <div class="intro-label">
-                    02 / DIGITAL TOOLS
+        <br>
+
+        <a href="#about" class="menu-link">
+            <div class="menu-icon">◈</div>
+            <div>
+                <b>About</b>
+                <small>Discover RafzVelty</small>
+            </div>
+            <i>↗</i>
+        </a>
+
+        <br>
+
+        <a href="#tools" class="menu-link">
+            <div class="menu-icon">⌘</div>
+            <div>
+                <b>Digital Tools</b>
+                <small>Explore available tools</small>
+            </div>
+            <i>↗</i>
+        </a>
+
+        <br>
+
+        <a href="https://rafzai-web.pages.dev/" class="menu-link">
+            <div class="menu-icon">✦</div>
+            <div>
+                <b>RAFZ AI</b>
+                <small>Open AI assistant</small>
+            </div>
+            <i>↗</i>
+        </a>
+
+        <br>
+
+        <a
+            href="https://rafzzsnapp.vercel.app/#cara"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="menu-link"
+        >
+            <div class="menu-icon">↓</div>
+            <div>
+                <b>SnapRafz</b>
+                <small>TikTok Video Downloader</small>
+            </div>
+            <i>↗</i>
+        </a>
+
+        <br>
+
+        <a
+            href="https://qrcode-sigma-six.vercel.app/#generator"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="menu-link"
+        >
+            <div class="menu-icon">▦</div>
+            <div>
+                <b>RafzQrGenerator</b>
+                <small>Create custom QR codes</small>
+            </div>
+            <i>↗</i>
+        </a>
+
+        <div class="menu-soon">
+            <span class="soon-dot"></span>
+            More tools coming soon
+            <b>COMING SOON</b>
+        </div>
+
+        <div class="menu-foot">
+            BUILD IDEAS. CREATE SOLUTIONS.
+        </div>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div class="eyebrow">
+                <span class="pulse"></span>
+                PERSONAL DIGITAL HUB
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1>
+                Build Ideas.<br>
+                <span>Create Solutions.</span>
+            </h1>
+
+            <p class="hero-copy">
+                Welcome to <strong>RafzVelty</strong>,
+                a digital space for creativity, technology,
+                projects, and innovation.
+            </p>
+
+            <!-- HERO BANNER -->
+
+            <div class="banner-frame">
+
+                <img
+                    class="banner-img"
+                    src="assets/rafztools-banner.jpg"
+                    alt="RafzVelty Banner"
+                    loading="eager"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+                >
+
+                <div class="banner-fallback">
+                    <div class="orbit-a fallback-orbit"></div>
+                    <div class="orbit-b fallback-orbit"></div>
+
+                    <div>
+                        <div class="fallback-kicker">WELCOME TO</div>
+                        <div class="fallback-title">RafzVelty</div>
+                        <div class="fallback-sub">
+                            BUILD IDEAS. CREATE SOLUTIONS.
+                        </div>
+                    </div>
                 </div>
+
+                <div class="banner-glow"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section class="intro-grid" id="about">
+
+            <div class="intro-label">
+                01 / ABOUT
+            </div>
+
+            <div class="intro-content">
 
                 <h2>
-                    Alat <span>RafzVelty.</span>
+                    Beyond the <span>ordinary.</span>
                 </h2>
 
+                <p>
+                    RafzVelty is a personal digital hub
+                    built to bring ideas into reality
+                    through technology, creativity,
+                    and innovation.
+                </p>
+
+                <p>
+                    Exploring possibilities.
+                    Building experiences.
+                    Creating something meaningful.
+                </p>
+
+                <div class="signature">
+                    RAFZVELTY — DIGITAL INNOVATION
+                </div>
+
             </div>
 
+        </section>
 
-            <div class="available">
+        <!-- DIGITAL TOOLS -->
 
-                <i></i>
+        <section class="launch" id="tools">
 
-                TWO TOOLS AVAILABLE
+            <div class="section-head">
+
+                <div>
+                    <div class="intro-label">
+                        02 / DIGITAL TOOLS
+                    </div>
+
+                    <h2>
+                        Alat <span>RafzVelty.</span>
+                    </h2>
+                </div>
+
+                <div class="available">
+                    <i></i>
+                    THREE TOOLS AVAILABLE
+                </div>
 
             </div>
 
-        </div>
+            <!-- RAFZ AI CARD -->
 
+            <article class="tool-card">
 
-        <!-- =================================
-             RAFZ AI CARD
-             ORIGINAL DESIGN
-        ================================== -->
+                <div class="tool-top">
 
-        <article class="tool-card">
+                    <div class="tool-icon">
+                        <img
+                            src="assets/rafzvelty-logo.png"
+                            alt="RAFZ AI"
+                            style="width:100%;height:100%;object-fit:contain;border-radius:inherit;"
+                        >
+                    </div>
 
-            <div class="tool-top">
+                    <span class="tool-status maintenance">
+                        <i></i>
+                        MAINTENANCE
+                    </span>
 
-                <div class="tool-icon">
+                </div>
 
-                    <img
-                        src="assets/rafzvelty-logo.png"
-                        alt="RAFZ AI"
-                        style="width:100%;height:100%;object-fit:contain;border-radius:inherit;"
+                <div class="tool-info">
+
+                    <span class="tool-tag">
+                        ARTIFICIAL INTELLIGENCE
+                    </span>
+
+                    <h3>RAFZ AI</h3>
+
+                    <p>
+                        Your intelligent digital assistant.
+                        Explore ideas, discover information,
+                        and create something new.
+                    </p>
+
+                    <div
+                        class="swipe-control"
+                        id="swipeControl"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Swipe to open RAFZ AI"
                     >
+                        <span class="swipe-text">
+                            SWIPE TO OPEN RAFZ AI
+                        </span>
 
-                </div>
-
-
-                <span class="tool-status maintenance">
-
-                    <i></i>
-
-                    MAINTENANCE
-
-                </span>
-
-            </div>
-
-
-            <div class="tool-info">
-
-                <span class="tool-tag">
-                    ARTIFICIAL INTELLIGENCE
-                </span>
-
-
-                <h3>RAFZ AI</h3>
-
-
-                <p>
-
-                    Your intelligent digital assistant.
-                    Explore ideas, discover information,
-                    and create something new.
-
-                </p>
-
-
-                <!-- RAFZ AI SWIPE -->
-
-                <div
-                    class="swipe-control"
-                    id="swipeControl"
-                    role="button"
-                    tabindex="0"
-                    aria-label="Swipe to open RAFZ AI"
-                >
-
-                    <span class="swipe-text">
-                        SWIPE TO OPEN RAFZ AI
-                    </span>
-
-
-                    <div class="swipe-track">
-
-                        <span class="swipe-arrow">→</span>
-
+                        <div class="swipe-track">
+                            <span class="swipe-arrow">→</span>
+                        </div>
                     </div>
 
                 </div>
 
-            </div>
+            </article>
 
-        </article>
+            <!-- SNAPRAFZ CARD -->
 
+            <article class="tool-card">
 
-        <!-- =================================
-             SNAPRAFZ CARD
-        ================================== -->
+                <div class="tool-top">
 
-        <article class="tool-card">
+                    <div class="snap-icon">
+                        SR
+                    </div>
 
-            <div class="tool-top">
-
-                <div class="snap-icon">
-                    SR
-                </div>
-
-
-                <span class="snap-status">
-
-                    <i></i>
-
-                    ONLINE
-
-                </span>
-
-            </div>
-
-
-            <div class="tool-info">
-
-                <span class="tool-tag">
-                    VIDEO DOWNLOADER
-                </span>
-
-
-                <h3>SnapRafz</h3>
-
-
-                <p>
-
-                    Download TikTok videos without watermark.
-                    Fast, simple, and free. Save your favorite
-                    videos in high quality with just one click.
-
-                </p>
-
-
-                <!-- SNAPRAFZ SWIPE -->
-
-                <div
-                    class="swipe-control snap-swipe-control"
-                    id="snapSwipeControl"
-                    role="button"
-                    tabindex="0"
-                    aria-label="Swipe to open SnapRafz"
-                >
-
-                    <span class="swipe-text">
-                        SWIPE TO OPEN SNAPRAFZ
+                    <span class="snap-status">
+                        <i></i>
+                        ONLINE
                     </span>
 
+                </div>
 
-                    <div class="swipe-track">
+                <div class="tool-info">
 
-                        <span class="swipe-arrow">→</span>
+                    <span class="tool-tag">
+                        VIDEO DOWNLOADER
+                    </span>
 
+                    <h3>SnapRafz</h3>
+
+                    <p>
+                        Download TikTok videos without watermark.
+                        Fast, simple, and free. Save your favorite
+                        videos in high quality with just one click.
+                    </p>
+
+                    <div
+                        class="swipe-control snap-swipe-control"
+                        id="snapSwipeControl"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Swipe to open SnapRafz"
+                    >
+                        <span class="swipe-text">
+                            SWIPE TO OPEN SNAPRAFZ
+                        </span>
+
+                        <div class="swipe-track">
+                            <span class="swipe-arrow">→</span>
+                        </div>
                     </div>
 
                 </div>
 
+            </article>
+
+            <!-- RAFZ QR GENERATOR CARD -->
+
+            <article class="tool-card">
+
+                <div class="tool-top">
+
+                    <div class="qr-icon">
+                        ▦
+                    </div>
+
+                    <span class="qr-status">
+                        <i></i>
+                        ONLINE
+                    </span>
+
+                </div>
+
+                <div class="tool-info">
+
+                    <span class="tool-tag">
+                        QR CODE GENERATOR
+                    </span>
+
+                    <h3>RafzQrGenerator</h3>
+
+                    <p>
+                        Create custom QR codes instantly.
+                        Generate QR codes for URLs, text, Wi-Fi,
+                        contacts, email, phone numbers, and more.
+                    </p>
+
+                    <div
+                        class="swipe-control qr-swipe-control"
+                        id="qrSwipeControl"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Swipe to open RafzQrGenerator"
+                    >
+                        <span class="swipe-text">
+                            SWIPE TO OPEN QR GENERATOR
+                        </span>
+
+                        <div class="swipe-track">
+                            <span class="swipe-arrow">→</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- COMING SOON -->
+
+            <div class="coming-row">
+                <span>MORE TOOLS</span>
+                <div class="coming-line"></div>
+                <b>COMING SOON</b>
             </div>
 
-        </article>
+        </section>
 
+    </main>
 
-        <!-- COMING SOON -->
+    <!-- FOOTER -->
 
-        <div class="coming-row">
+    <footer>
 
-            <span>MORE TOOLS</span>
+        <a href="#home" class="brand footer-brand">
 
-            <div class="coming-line"></div>
+            <div class="brand-mark">
+                <img
+                    src="assets/rafzvelty-logo.png"
+                    alt="RafzVelty"
+                >
+            </div>
 
-            <b>COMING SOON</b>
+            <span class="brand-name">
+                Rafz<span class="brand-light">Velty</span>
+            </span>
 
-        </div>
+        </a>
 
-
-    </section>
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <a href="#home" class="brand footer-brand">
-
-        <div class="brand-mark">
-
-            <img
-                src="assets/rafzvelty-logo.png"
-                alt="RafzVelty"
-            >
-
-        </div>
-
-
-        <span class="brand-name">
-            Rafz<span class="brand-light">Velty</span>
+        <span>
+            BUILD IDEAS. CREATE SOLUTIONS.
         </span>
 
-    </a>
+        <span>
+            © 2026 RAFZVELTY
+        </span>
 
+    </footer>
 
-    <span>
-        BUILD IDEAS. CREATE SOLUTIONS.
-    </span>
+    <!-- TOAST -->
 
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
 
-    <span>
-        © 2026 RAFZVELTY
-    </span>
+    <!-- BACKGROUND MUSIC -->
 
-</footer>
+    <audio id="bgMusic" loop preload="none">
+        <source src="assets/music.m4a" type="audio/mp4">
+    </audio>
 
+    <!-- FLOATING MUSIC BUTTON -->
 
-<!-- TOAST -->
+    <button
+        type="button"
+        class="music-button"
+        id="musicButton"
+        aria-label="Play music"
+        aria-pressed="false"
+    >
+        <span class="music-icon">♫</span>
+        <span id="musicButtonText">PLAY MUSIC</span>
+    </button>
 
-<div
-    class="toast"
-    id="toast"
-    role="status"
-    aria-live="polite"
-></div>
+    <!-- MUSIC CONTROL -->
 
+    <script>
+        (() => {
 
-<!-- BACKGROUND MUSIC -->
+            const music = document.getElementById("bgMusic");
+            const button = document.getElementById("musicButton");
+            const buttonText = document.getElementById("musicButtonText");
 
-<audio id="bgMusic" loop preload="none">
+            if (!music || !button || !buttonText) return;
 
-    <source src="assets/music.m4a" type="audio/mp4">
+            music.volume = 0.35;
 
-</audio>
+            button.addEventListener("click", async () => {
 
+                if (music.paused) {
 
-<!-- FLOATING MUSIC BUTTON -->
+                    try {
 
-<button
-    type="button"
-    class="music-button"
-    id="musicButton"
-    aria-label="Play music"
-    aria-pressed="false"
->
+                        await music.play();
 
-    <span class="music-icon">♫</span>
+                        buttonText.textContent = "PAUSE MUSIC";
+                        button.classList.add("playing");
 
-    <span id="musicButtonText">
-        PLAY MUSIC
-    </span>
+                        button.setAttribute("aria-label", "Pause music");
+                        button.setAttribute("aria-pressed", "true");
 
-</button>
+                    } catch (error) {
 
+                        buttonText.textContent = "PLAY MUSIC";
 
-<!-- MUSIC CONTROL -->
+                    }
 
-<script>
+                } else {
 
-    (() => {
-
-        const music = document.getElementById("bgMusic");
-
-        const button = document.getElementById("musicButton");
-
-        const buttonText = document.getElementById("musicButtonText");
-
-
-        if (!music || !button || !buttonText) return;
-
-
-        music.volume = 0.35;
-
-
-        button.addEventListener("click", async () => {
-
-            if (music.paused) {
-
-                try {
-
-                    await music.play();
-
-                    buttonText.textContent = "PAUSE MUSIC";
-
-                    button.classList.add("playing");
-
-                    button.setAttribute(
-                        "aria-label",
-                        "Pause music"
-                    );
-
-                    button.setAttribute(
-                        "aria-pressed",
-                        "true"
-                    );
-
-                } catch (error) {
+                    music.pause();
 
                     buttonText.textContent = "PLAY MUSIC";
+                    button.classList.remove("playing");
+
+                    button.setAttribute("aria-label", "Play music");
+                    button.setAttribute("aria-pressed", "false");
 
                 }
 
-            } else {
+            });
 
-                music.pause();
+            music.addEventListener("ended", () => {
 
                 buttonText.textContent = "PLAY MUSIC";
-
                 button.classList.remove("playing");
+                button.setAttribute("aria-pressed", "false");
 
-                button.setAttribute(
-                    "aria-label",
-                    "Play music"
-                );
+            });
 
-                button.setAttribute(
-                    "aria-pressed",
-                    "false"
-                );
+        })();
+    </script>
 
-            }
-
-        });
-
-
-        music.addEventListener("ended", () => {
-
-            buttonText.textContent = "PLAY MUSIC";
-
-            button.classList.remove("playing");
-
-            button.setAttribute(
-                "aria-pressed",
-                "false"
-            );
-
-        });
-
-    })();
-
-</script>
-
-
-<!-- MAIN JAVASCRIPT -->
-
-<script src="app.js?v=10" defer></script>
+    <!-- MAIN JAVASCRIPT -->
+    <script src="app.js?v=11" defer></script>
 
 </body>
 </html>
