@@ -1,341 +1,585 @@
-<!DOCTYPE html><html lang="id">
+<!DOCTYPE html>
+<html lang="id">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050b17">  <title>RafzVelty — Build Ideas. Create Solutions.</title>
-  <meta name="description" content="RafzVelty — Personal digital hub for projects, tools, and creative solutions.">  <link rel="icon" type="image/png" href="assets/rafzvelty-logo.png">
-  <link rel="stylesheet" href="style.css?v=3">
-</head><body>  <!-- BACKGROUND VIDEO -->  <div class="video-background" aria-hidden="true">
-    <video
-      id="backgroundVideo"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      poster="assets/background-poster.jpg">
-      <source src="assets/background.mp4" type="video/mp4">
-    </video>
-  </div>  <!-- VIDEO OVERLAY -->  <div class="video-overlay"></div>  <!-- AMBIENT EFFECT -->  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>  <!-- HEADER -->  <header class="topbar"><a href="#home" class="brand">
-  <div class="brand-mark">
-    <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
-  </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b17">
 
-  <span class="brand-name">
-    Rafz<span class="brand-light">Velty</span>
-  </span>
-</a>
+    <title>RafzVelty — Build Ideas. Create Solutions.</title>
 
-<button
-  class="menu-toggle"
-  id="menuToggle"
-  type="button"
-  aria-label="Buka menu"
-  aria-expanded="false"
-  aria-controls="menuPanel">
+    <meta
+        name="description"
+        content="RafzVelty — Personal digital hub for projects, tools, and creative solutions."
+    >
 
-  <span></span>
-  <span></span>
-  <span></span>
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/rafzvelty-logo.png"
+    >
 
-</button>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
 
-  </header>  <!-- MENU SCRIM -->  <div class="scrim" id="scrim"></div>  <!-- NAVIGATION MENU -->  <nav class="menu-panel" id="menuPanel" aria-hidden="true"><div class="menu-heading">
-  NAVIGATION
-  <span>RAFZVELTY</span>
-</div>
+<body>
 
-<a href="#home" class="menu-link">
-  <div class="menu-icon">⌂</div>
-  <div>
-    <b>Home</b>
-    <small>Back to homepage</small>
-  </div>
-  <i>↗</i>
-</a>
+    <!-- ================================= -->
+    <!-- BACKGROUND VIDEO                  -->
+    <!-- ================================= -->
 
-<br>
+    <div class="video-background" aria-hidden="true">
 
-<a href="#about" class="menu-link">
-  <div class="menu-icon">◈</div>
-  <div>
-    <b>About</b>
-    <small>Discover RafzVelty</small>
-  </div>
-  <i>↗</i>
-</a>
+        <video
+            id="backgroundVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="assets/background-poster.jpg"
+        >
+            <source
+                src="assets/background.mp4"
+                type="video/mp4"
+            >
+        </video>
 
-<br>
+    </div>
 
-<a href="#tools" class="menu-link">
-  <div class="menu-icon">⌘</div>
-  <div>
-    <b>Digital Tools</b>
-    <small>Explore available tools</small>
-  </div>
-  <i>↗</i>
-</a>
 
-<br>
+    <!-- VIDEO OVERLAY -->
 
-<a href="https://rafzai-web.pages.dev/" id="menuChat" class="menu-link">
-  <div class="menu-icon">✦</div>
-  <div>
-    <b>RAFZ AI</b>
-    <small>Open AI assistant</small>
-  </div>
-  <i>↗</i>
-</a>
+    <div class="video-overlay"></div>
 
-<div class="menu-soon">
-  <span class="soon-dot"></span>
-  More tools coming soon
-  <b>COMING SOON</b>
-</div>
 
-<div class="menu-foot">
-  BUILD IDEAS. CREATE SOLUTIONS.
-</div>
+    <!-- AMBIENT EFFECT -->
 
-  </nav>  <!-- MAIN CONTENT -->  <main><!-- HERO SECTION -->
-<section class="hero" id="home">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-  <div class="eyebrow">
-    <span class="pulse"></span>
-    PERSONAL DIGITAL HUB
-    <span class="eyebrow-line"></span>
-  </div>
 
-  <h1>
-    Build Ideas.<br>
-    <span>Create Solutions.</span>
-  </h1>
+    <!-- ================================= -->
+    <!-- HEADER                            -->
+    <!-- ================================= -->
 
-  <p class="hero-copy">
-    Welcome to <strong>RafzVelty</strong>, a digital space for
-    creativity, technology, projects, and innovation.
-  </p>
+    <header class="topbar">
 
-  <!-- HERO BANNER -->
-  <div class="banner-frame">
+        <a href="#home" class="brand">
 
-    <img
-      class="banner-img"
-      src="assets/rafztools-banner.jpg"
-      alt="RafzVelty Banner"
-      loading="eager"
-      onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="brand-mark">
 
-    <div class="banner-fallback">
+                <img
+                    src="assets/rafzvelty-logo.png"
+                    alt="RafzVelty Logo"
+                >
 
-      <div class="orbit-a fallback-orbit"></div>
-      <div class="orbit-b fallback-orbit"></div>
+            </div>
 
-      <div>
-        <div class="fallback-kicker">WELCOME TO</div>
-        <div class="fallback-title">RafzVelty</div>
-        <div class="fallback-sub">
-          BUILD IDEAS. CREATE SOLUTIONS.
+            <span class="brand-name">
+                Rafz<span class="brand-light">Velty</span>
+            </span>
+
+        </a>
+
+
+        <!-- MENU BUTTON -->
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            aria-controls="menuPanel"
+        >
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <!-- ================================= -->
+    <!-- MENU SCRIM                        -->
+    <!-- ================================= -->
+
+    <div
+        class="scrim"
+        id="scrim"
+    ></div>
+
+
+    <!-- ================================= -->
+    <!-- NAVIGATION MENU                   -->
+    <!-- ================================= -->
+
+    <nav
+        class="menu-panel"
+        id="menuPanel"
+        aria-hidden="true"
+    >
+
+        <div class="menu-heading">
+
+            NAVIGATION
+
+            <span>RAFZVELTY</span>
+
         </div>
-      </div>
 
-    </div>
 
-    <div class="banner-glow"></div>
+        <a href="#home" class="menu-link">
 
-  </div>
+            <div class="menu-icon">⌂</div>
 
-</section>
+            <div>
+                <b>Home</b>
+                <small>Back to homepage</small>
+            </div>
 
-<!-- ABOUT SECTION -->
-<section class="intro-grid" id="about">
+            <i>↗</i>
 
-  <div class="intro-label">
-    01 / ABOUT
-  </div>
+        </a>
 
-  <div class="intro-content">
 
-    <h2>
-      Beyond the <span>ordinary.</span>
-    </h2>
+        <br>
 
-    <p>
-      RafzVelty is a personal digital hub built to bring ideas
-      into reality through technology, creativity, and innovation.
-    </p>
 
-    <p>
-      Exploring possibilities. Building experiences.
-      Creating something meaningful.
-    </p>
+        <a href="#about" class="menu-link">
 
-    <div class="signature">
-      RAFZVELTY — DIGITAL INNOVATION
-    </div>
+            <div class="menu-icon">◈</div>
 
-  </div>
+            <div>
+                <b>About</b>
+                <small>Discover RafzVelty</small>
+            </div>
 
-</section>
+            <i>↗</i>
 
-<!-- DIGITAL TOOLS -->
-<section class="launch" id="tools">
+        </a>
 
-  <div class="section-head">
 
-    <div>
-      <div class="intro-label">02 / DIGITAL TOOLS</div>
+        <br>
 
-      <h2>
-        Alat <span>RafzVelty.</span>
-      </h2>
-    </div>
 
-    <div class="available">
-      <i></i>
-      ONE TOOL AVAILABLE
-    </div>
+        <a href="#tools" class="menu-link">
 
-  </div>
+            <div class="menu-icon">⌘</div>
 
-  <!-- RAFZ AI CARD -->
-  <article class="tool-card">
+            <div>
+                <b>Digital Tools</b>
+                <small>Explore available tools</small>
+            </div>
 
-    <div class="tool-top">
+            <i>↗</i>
 
-      <div class="tool-icon">
-        <img
-          src="assets/rafzvelty-logo.png"
-          alt="RAFZ AI"
-          style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">
-      </div>
+        </a>
 
-      <span class="tool-status maintenance">
-        <i></i>
-        MAINTANCE
-      </span>
 
-    </div>
+        <br>
 
-    <div class="tool-info">
 
-      <span class="tool-tag">
-        ARTIFICIAL INTELLIGENCE
-      </span>
+        <a
+            href="https://rafzai-web.pages.dev/"
+            id="menuChat"
+            class="menu-link"
+        >
 
-      <h3>RAFZ AI</h3>
+            <div class="menu-icon">✦</div>
 
-      <p>
-        Your intelligent digital assistant.
-        Explore ideas, discover information, and create something new.
-      </p>
+            <div>
+                <b>RAFZ AI</b>
+                <small>Open AI assistant</small>
+            </div>
 
-    </div>
+            <i>↗</i>
 
-  </article>
+        </a>
 
-  <!-- COMING SOON -->
-  <div class="coming-row">
-    <span>MORE TOOLS</span>
-    <div class="coming-line"></div>
-    <b>COMING SOON</b>
-  </div>
 
-</section>
+        <div class="menu-soon">
 
-<!-- QUICK ACCESS -->
-<section class="launch">
+            <span class="soon-dot"></span>
 
-  <div class="section-head">
+            More tools coming soon
 
-    <div>
-      <div class="intro-label">03 / QUICK ACCESS</div>
+            <b>COMING SOON</b>
 
-      <h2>
-        Start <span>exploring.</span>
-      </h2>
-    </div>
+        </div>
 
-  </div>
 
-  <div
-    class="swipe-control"
-    id="swipeControl"
-    role="button"
-    tabindex="0"
-    aria-label="Swipe to open RAFZ AI">
+        <div class="menu-foot">
+            BUILD IDEAS. CREATE SOLUTIONS.
+        </div>
 
-    <span class="swipe-text">
-      SWIPE TO OPEN RAFZ AI
-    </span>
+    </nav>
 
-    <div class="swipe-track">
-      <span class="swipe-arrow">→</span>
-    </div>
 
-  </div>
+    <!-- ================================= -->
+    <!-- MAIN CONTENT                      -->
+    <!-- ================================= -->
 
-</section>
+    <main>
 
-  </main>  <!-- FOOTER -->  <footer><a href="#home" class="brand footer-brand">
 
-  <div class="brand-mark">
-    <img src="assets/rafzvelty-logo.png" alt="RafzVelty">
-  </div>
+        <!-- ================================= -->
+        <!-- HERO SECTION                     -->
+        <!-- ================================= -->
 
-  <span class="brand-name">
-    Rafz<span class="brand-light">Velty</span>
-  </span>
+        <section class="hero" id="home">
 
-</a>
+            <div class="eyebrow">
 
-<span>
-  BUILD IDEAS. CREATE SOLUTIONS.
-</span>
+                <span class="pulse"></span>
 
-<span>
-  © 2026 RAFZVELTY
-</span>
+                PERSONAL DIGITAL HUB
 
-  </footer>  <!-- TOAST -->  <div
-    class="toast"
-    id="toast"
-    role="status"
-    aria-live="polite">
-  </div>  <!-- HIDDEN BACKGROUND MUSIC -->  <audio id="bgMusic" autoplay loop preload="auto">
-    <source src="assets/music.m4a" type="audio/mp4">
-  </audio>  <!-- MUSIC AUTOPLAY FALLBACK -->  <script>
-    (() => {
-      const music = document.getElementById("bgMusic");
+                <span class="eyebrow-line"></span>
 
-      if (!music) return;
+            </div>
 
-      music.loop = true;
-      music.volume = 0.35;
 
-      let started = false;
+            <h1>
+                Build Ideas.<br>
+                <span>Create Solutions.</span>
+            </h1>
 
-      function startMusic() {
-        if (started) return;
 
-        music.play().then(() => {
-          started = true;
+            <p class="hero-copy">
 
-          document.removeEventListener("click", startMusic);
-          document.removeEventListener("touchstart", startMusic);
-          document.removeEventListener("keydown", startMusic);
-        }).catch(() => {
-          // Autoplay dibatasi browser.
-          // Coba lagi setelah interaksi pengguna.
-        });
-      }
+                Welcome to <strong>RafzVelty</strong>,
+                a digital space for creativity, technology,
+                projects, and innovation.
 
-      startMusic();
+            </p>
 
-      document.addEventListener("click", startMusic);
-      document.addEventListener("touchstart", startMusic);
-      document.addEventListener("keydown", startMusic);
-    })();
-  </script>  <!-- MAIN JAVASCRIPT -->  <script src="app.js?v=3" defer></script></body>
+
+            <!-- HERO BANNER -->
+
+            <div class="banner-frame">
+
+                <img
+                    class="banner-img"
+                    src="assets/rafztools-banner.jpg"
+                    alt="RafzVelty Banner"
+                    loading="eager"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                >
+
+
+                <div class="banner-fallback">
+
+                    <div class="orbit-a fallback-orbit"></div>
+                    <div class="orbit-b fallback-orbit"></div>
+
+                    <div>
+
+                        <div class="fallback-kicker">
+                            WELCOME TO
+                        </div>
+
+                        <div class="fallback-title">
+                            RafzVelty
+                        </div>
+
+                        <div class="fallback-sub">
+                            BUILD IDEAS. CREATE SOLUTIONS.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="banner-glow"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- ABOUT SECTION                     -->
+        <!-- ================================= -->
+
+        <section
+            class="intro-grid"
+            id="about"
+        >
+
+            <div class="intro-label">
+                01 / ABOUT
+            </div>
+
+
+            <div class="intro-content">
+
+                <h2>
+                    Beyond the <span>ordinary.</span>
+                </h2>
+
+
+                <p>
+
+                    RafzVelty is a personal digital hub
+                    built to bring ideas into reality
+                    through technology, creativity,
+                    and innovation.
+
+                </p>
+
+
+                <p>
+
+                    Exploring possibilities.
+                    Building experiences.
+                    Creating something meaningful.
+
+                </p>
+
+
+                <div class="signature">
+                    RAFZVELTY — DIGITAL INNOVATION
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- DIGITAL TOOLS                    -->
+        <!-- ================================= -->
+
+        <section
+            class="launch"
+            id="tools"
+        >
+
+            <div class="section-head">
+
+                <div>
+
+                    <div class="intro-label">
+                        02 / DIGITAL TOOLS
+                    </div>
+
+
+                    <h2>
+                        Alat <span>RafzVelty.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="available">
+
+                    <i></i>
+
+                    ONE TOOL AVAILABLE
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- RAFZ AI CARD                     -->
+            <!-- ================================= -->
+
+            <article class="tool-card">
+
+
+                <!-- CARD TOP -->
+
+                <div class="tool-top">
+
+                    <div class="tool-icon">
+
+                        <img
+                            src="assets/rafzvelty-logo.png"
+                            alt="RAFZ AI"
+                            style="
+                                width:100%;
+                                height:100%;
+                                object-fit:contain;
+                                border-radius:inherit;
+                            "
+                        >
+
+                    </div>
+
+
+                    <span class="tool-status maintenance">
+
+                        <i></i>
+
+                        MAINTENANCE
+
+                    </span>
+
+                </div>
+
+
+                <!-- CARD INFORMATION -->
+
+                <div class="tool-info">
+
+                    <span class="tool-tag">
+                        ARTIFICIAL INTELLIGENCE
+                    </span>
+
+
+                    <h3>
+                        RAFZ AI
+                    </h3>
+
+
+                    <p>
+
+                        Your intelligent digital assistant.
+                        Explore ideas, discover information,
+                        and create something new.
+
+                    </p>
+
+
+                    <!-- ================================= -->
+                    <!-- SWIPE BUTTON INSIDE RAFZ AI CARD -->
+                    <!-- ================================= -->
+
+                    <div
+                        class="swipe-control"
+                        id="swipeControl"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Swipe to open RAFZ AI"
+                    >
+
+                        <span class="swipe-text">
+                            SWIPE TO OPEN RAFZ AI
+                        </span>
+
+
+                        <div class="swipe-track">
+
+                            <span class="swipe-arrow">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ================================= -->
+            <!-- COMING SOON                      -->
+            <!-- ================================= -->
+
+            <div class="coming-row">
+
+                <span>
+                    MORE TOOLS
+                </span>
+
+
+                <div class="coming-line"></div>
+
+
+                <b>
+                    COMING SOON
+                </b>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- FOOTER                            -->
+    <!-- ================================= -->
+
+    <footer>
+
+
+        <a href="#home" class="brand footer-brand">
+
+            <div class="brand-mark">
+
+                <img
+                    src="assets/rafzvelty-logo.png"
+                    alt="RafzVelty"
+                >
+
+            </div>
+
+
+            <span class="brand-name">
+                Rafz<span class="brand-light">Velty</span>
+            </span>
+
+        </a>
+
+
+        <span>
+            BUILD IDEAS. CREATE SOLUTIONS.
+        </span>
+
+
+        <span>
+            © 2026 RAFZVELTY
+        </span>
+
+
+    </footer>
+
+
+    <!-- ================================= -->
+    <!-- TOAST                             -->
+    <!-- ================================= -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- ================================= -->
+    <!-- BACKGROUND MUSIC                  -->
+    <!-- ================================= -->
+
+    <audio
+        id="bgMusic"
+        autoplay
+        loop
+        preload="auto"
+    >
+
+        <source
+            src="assets/music.m4a"
+            type="audio/mp4"
+        >
+
+    </audio>
+
+
+    <!-- ================================= -->
+    <!-- MAIN JAVASCRIPT                   -->
+    <!-- ================================= -->
+
+    <script src="app.js?v=4" defer></script>
+
+</body>
 </html>
