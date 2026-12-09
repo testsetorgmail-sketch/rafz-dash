@@ -1,6 +1,6 @@
 // ==========================================
 // RAFZVELTY — MAIN APPLICATION
-// Version 7.0
+// Version 8.0
 // ==========================================
 
 "use strict";
@@ -12,6 +12,7 @@
 const CONFIG = {
     CHAT_AI_URL: "https://rafzai-web.pages.dev/",
     SNAPRAFZ_URL: "https://rafzzsnapp.vercel.app/#cara",
+    QR_URL: "https://qrcode-sigma-six.vercel.app/#generator",
 
     SWIPE_THRESHOLD: 0.72,
     SWIPE_ANIMATION: 180,
@@ -35,6 +36,7 @@ const toast = document.getElementById("toast");
 // ==========================================
 
 function setMenu(open) {
+
     if (!menuToggle || !menuPanel || !scrim) return;
 
     menuToggle.classList.toggle("active", open);
@@ -48,23 +50,45 @@ function setMenu(open) {
 }
 
 if (menuToggle) {
+
     menuToggle.addEventListener("click", () => {
+
         setMenu(!menuPanel.classList.contains("open"));
+
     });
+
 }
 
 if (scrim) {
-    scrim.addEventListener("click", () => setMenu(false));
+
+    scrim.addEventListener("click", () => {
+
+        setMenu(false);
+
+    });
+
 }
 
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setMenu(false);
+
+    if (event.key === "Escape") {
+        setMenu(false);
+    }
+
 });
 
 if (menuPanel) {
+
     menuPanel.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => setMenu(false));
+
+        link.addEventListener("click", () => {
+
+            setMenu(false);
+
+        });
+
     });
+
 }
 
 // ==========================================
@@ -74,6 +98,7 @@ if (menuPanel) {
 let toastTimer;
 
 function showToast(message) {
+
     if (!toast) return;
 
     toast.textContent = message;
@@ -82,8 +107,11 @@ function showToast(message) {
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
+
         toast.classList.remove("show");
+
     }, CONFIG.TOAST_DURATION);
+
 }
 
 // ==========================================
@@ -91,13 +119,27 @@ function showToast(message) {
 // ==========================================
 
 function openChat() {
+
     showToast("Opening RAFZ AI...");
+
     window.location.assign(CONFIG.CHAT_AI_URL);
+
 }
 
 function openSnapRafz() {
+
     showToast("Opening SnapRafz...");
+
     window.location.assign(CONFIG.SNAPRAFZ_URL);
+
+}
+
+function openQrGenerator() {
+
+    showToast("Opening RafzQrGenerator...");
+
+    window.location.assign(CONFIG.QR_URL);
+
 }
 
 // ==========================================
@@ -117,15 +159,21 @@ function initSwipeControl(options) {
     const control = document.getElementById(id);
 
     if (!control) {
+
         console.warn(`${label}: Control not found.`);
+
         return;
+
     }
 
     const knob = control.querySelector(".swipe-track");
 
     if (!knob) {
+
         console.warn(`${label}: Swipe track not found.`);
+
         return;
+
     }
 
     let startX = 0;
@@ -159,6 +207,7 @@ function initSwipeControl(options) {
             0,
             controlRect.width - knobRect.width - (sideGap * 2)
         );
+
     }
 
     // --------------------------------------
@@ -176,6 +225,7 @@ function initSwipeControl(options) {
 
         knob.style.transform =
             `translateX(${-currentOffset}px)`;
+
     }
 
     // --------------------------------------
@@ -203,9 +253,6 @@ function initSwipeControl(options) {
 
         knob.style.transform = "translateX(0px)";
 
-        // Jangan mengubah transform .swipe-arrow.
-        // CSS tetap mengatur arah panah.
-
     }
 
     // --------------------------------------
@@ -226,6 +273,7 @@ function initSwipeControl(options) {
         if (maxOffset <= 0) return;
 
         dragging = true;
+
         activePointerId = event.pointerId;
         startX = event.clientX;
 
@@ -234,10 +282,13 @@ function initSwipeControl(options) {
         control.classList.add("dragging");
 
         try {
+
             control.setPointerCapture(event.pointerId);
+
         } catch (error) {}
 
         event.preventDefault();
+
     }
 
     // --------------------------------------
@@ -255,6 +306,7 @@ function initSwipeControl(options) {
         updatePosition(distance);
 
         event.preventDefault();
+
     }
 
     // --------------------------------------
@@ -293,7 +345,9 @@ function initSwipeControl(options) {
             showToast(`Opening ${label}...`);
 
             navigationTimer = setTimeout(() => {
+
                 destination();
+
             }, CONFIG.SWIPE_ANIMATION);
 
         } else {
@@ -301,6 +355,7 @@ function initSwipeControl(options) {
             resetSwipe();
 
         }
+
     }
 
     // --------------------------------------
@@ -312,6 +367,7 @@ function initSwipeControl(options) {
         if (!dragging) return;
 
         resetSwipe();
+
     }
 
     // --------------------------------------
@@ -324,7 +380,11 @@ function initSwipeControl(options) {
     control.addEventListener("pointercancel", cancelSwipe);
 
     control.addEventListener("lostpointercapture", () => {
-        if (dragging) cancelSwipe();
+
+        if (dragging) {
+            cancelSwipe();
+        }
+
     });
 
     // --------------------------------------
@@ -343,8 +403,11 @@ function initSwipeControl(options) {
             if (completed) return;
 
             completed = true;
+
             destination();
+
         }
+
     });
 
     // --------------------------------------
@@ -354,12 +417,15 @@ function initSwipeControl(options) {
     window.addEventListener("resize", () => {
 
         if (!dragging) {
+
             calculateMaxOffset();
 
             if (!completed) {
                 resetSwipe();
             }
+
         }
+
     });
 
     // --------------------------------------
@@ -367,8 +433,10 @@ function initSwipeControl(options) {
     // --------------------------------------
 
     swipeControllers.push({
+
         id,
         reset: resetSwipe
+
     });
 
     // --------------------------------------
@@ -376,9 +444,11 @@ function initSwipeControl(options) {
     // --------------------------------------
 
     calculateMaxOffset();
+
     resetSwipe();
 
     console.log(`${label}: Swipe initialized.`);
+
 }
 
 // ==========================================
@@ -386,9 +456,13 @@ function initSwipeControl(options) {
 // ==========================================
 
 initSwipeControl({
+
     id: "swipeControl",
+
     destination: openChat,
+
     label: "RAFZ AI"
+
 });
 
 // ==========================================
@@ -396,9 +470,27 @@ initSwipeControl({
 // ==========================================
 
 initSwipeControl({
+
     id: "snapSwipeControl",
+
     destination: openSnapRafz,
+
     label: "SnapRafz"
+
+});
+
+// ==========================================
+// INITIALIZE RAFZ QR GENERATOR
+// ==========================================
+
+initSwipeControl({
+
+    id: "qrSwipeControl",
+
+    destination: openQrGenerator,
+
+    label: "RafzQrGenerator"
+
 });
 
 // ==========================================
@@ -408,27 +500,33 @@ initSwipeControl({
 function resetAllSwipeControls() {
 
     swipeControllers.forEach(controller => {
+
         controller.reset();
+
     });
 
     console.log("All swipe controls have been reset.");
+
 }
 
 // ==========================================
 // RESET WHEN RETURNING TO DASHBOARD
 // ==========================================
 
-// Browser Back / Forward / BFCache
 window.addEventListener("pageshow", () => {
+
     resetAllSwipeControls();
+
 });
 
-// When dashboard becomes visible again
 document.addEventListener("visibilitychange", () => {
 
     if (document.visibilityState === "visible") {
+
         resetAllSwipeControls();
+
     }
+
 });
 
 // ==========================================
@@ -456,6 +554,7 @@ document.addEventListener("visibilitychange", () => {
         if (!video.paused) return;
 
         video.play().catch(() => {});
+
     }
 
     playVideo();
@@ -463,8 +562,11 @@ document.addEventListener("visibilitychange", () => {
     document.addEventListener("visibilitychange", () => {
 
         if (document.visibilityState === "visible") {
+
             playVideo();
+
         }
+
     });
 
 })();
@@ -478,6 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("loaded");
 
     console.log("RAFZVELTY initialized successfully.");
+
 });
 
 // ==========================================
@@ -495,6 +598,6 @@ console.log(
 );
 
 console.log(
-    "%c TWO TOOLS CONNECTED ",
-    "background:#092d35;color:#35e99a;padding:7px 12px;font-weight:bold;border-radius:5px;"
+    "%c THREE TOOLS CONNECTED ",
+    "background:#252044;color:#ad91ff;padding:7px 12px;font-weight:bold;border-radius:5px;"
 );
