@@ -8,7 +8,8 @@
 <meta property="og:site_name" content="RafzVelty">
 <meta property="og:title" content="RafzVelty — Build Ideas. Create Solutions.">
 <meta property="og:description" content="A personal digital hub for projects, technology, creative ideas, and innovative solutions.">
-<meta property="og:url" content="https://rafzvelty.pages.dev/"><meta property="og:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
+<meta property="og:url" content="https://rafzvelty.pages.dev/">
+<meta property="og:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
 <meta property="og:image:secure_url" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -16,7 +17,12 @@
 <meta property="og:image:alt" content="RafzVelty Official Banner"><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RafzVelty — Build Ideas. Create Solutions.">
 <meta name="twitter:description" content="Explore projects, digital tools, technology, and creative solutions.">
-<meta name="twitter:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg"><link rel="stylesheet" href="style.css?v=6"><style>
+<meta name="twitter:image" content="https://rafzvelty.pages.dev/assets/rafztools-banner.jpg"><link rel="stylesheet" href="style.css?v=7"><style>
+
+/* =====================================
+   MUSIC BUTTON
+===================================== */
+
 .music-button {
     position: fixed;
     right: 20px;
@@ -60,7 +66,9 @@
     to { transform: scale(1.25); opacity: 1; }
 }
 
-/* SNAPRAFZ */
+/* =====================================
+   SNAPRAFZ STATUS
+===================================== */
 
 .snap-status {
     display: flex;
@@ -81,12 +89,16 @@
     box-shadow: 0 0 12px rgba(53,233,154,.8);
 }
 
+/* =====================================
+   SNAPRAFZ ICON
+===================================== */
+
 .snap-icon {
+    width: 84px;
+    height: 84px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 84px;
-    height: 84px;
     border-radius: 22px;
     background: linear-gradient(145deg,#092d35,#071a2d);
     border: 1px solid rgba(53,233,154,.3);
@@ -98,52 +110,49 @@
     box-shadow: 0 0 25px rgba(53,233,154,.12);
 }
 
-.snap-open {
-    width: 100%;
-    min-height: 82px;
-    margin-top: 35px;
-    padding: 12px 15px 12px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border: 1px solid rgba(53,233,154,.25);
-    border-radius: 60px;
-    background: rgba(3,25,32,.75);
-    color: #dfffee;
-    text-decoration: none;
-    transition: .3s ease;
+/* =====================================
+   SNAPRAFZ SWIPE BUTTON
+   SAME STRUCTURE AS RAFZ AI
+===================================== */
+
+.snap-swipe-control {
+    border-color: rgba(53,233,154,.25) !important;
+    background: rgba(3,18,34,.75) !important;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-.snap-open:hover {
-    border-color: #35e99a;
-    background: rgba(10,55,45,.55);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(53,233,154,.12);
+.snap-swipe-control:active {
+    cursor: grabbing;
 }
 
-.snap-open-text {
-    flex: 1;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
+.snap-swipe-control .swipe-track {
+    background: linear-gradient(135deg,#35e99a,#16b978) !important;
+    box-shadow: 0 0 22px rgba(53,233,154,.25) !important;
 }
 
-.snap-open-arrow {
-    width: 58px;
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: linear-gradient(135deg,#35e99a,#16b978);
-    color: #03251a;
-    font-size: 25px;
-    font-weight: 800;
-    box-shadow: 0 0 20px rgba(53,233,154,.2);
+.snap-swipe-control .swipe-arrow {
+    color: #03251a !important;
 }
+
+.snap-swipe-control .swipe-text {
+    color: #b8d4d8;
+}
+
+.snap-swipe-control:hover {
+    border-color: #35e99a !important;
+    box-shadow: 0 0 25px rgba(53,233,154,.1);
+}
+
+.snap-swipe-control.is-dragging {
+    border-color: #35e99a !important;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
 
 @media(max-width:480px) {
     .music-button {
@@ -153,27 +162,46 @@
         font-size: 10px;
     }
 }
+
 </style></head><body><!-- BACKGROUND VIDEO --><div class="video-background" aria-hidden="true">
-    <video id="backgroundVideo" autoplay muted loop playsinline preload="auto" poster="assets/background-poster.jpg">
+    <video
+        id="backgroundVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/background-poster.jpg"
+    >
         <source src="assets/background.mp4" type="video/mp4">
     </video>
 </div><div class="video-overlay"></div><div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div><!-- HEADER --><header class="topbar">
-    <a href="#home" class="brand">
-        <div class="brand-mark">
-            <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
-        </div>
-        <span class="brand-name">
-            Rafz<span class="brand-light">Velty</span>
-        </span>
-    </a><button class="menu-toggle" id="menuToggle" type="button"
-    aria-label="Buka menu" aria-expanded="false" aria-controls="menuPanel">
+<div class="ambient ambient-two"></div><!-- HEADER --><header class="topbar"><a href="#home" class="brand">
+
+    <div class="brand-mark">
+        <img src="assets/rafzvelty-logo.png" alt="RafzVelty Logo">
+    </div>
+
+    <span class="brand-name">
+        Rafz<span class="brand-light">Velty</span>
+    </span>
+
+</a>
+
+<button
+    class="menu-toggle"
+    id="menuToggle"
+    type="button"
+    aria-label="Buka menu"
+    aria-expanded="false"
+    aria-controls="menuPanel"
+>
     <span></span>
     <span></span>
     <span></span>
 </button>
 
-</header><div class="scrim" id="scrim"></div><!-- NAVIGATION --><nav class="menu-panel" id="menuPanel" aria-hidden="true"><div class="menu-heading">
+</header><!-- MENU SCRIM --><div class="scrim" id="scrim"></div><!-- NAVIGATION MENU --><nav class="menu-panel" id="menuPanel" aria-hidden="true"><div class="menu-heading">
     NAVIGATION
     <span>RAFZVELTY</span>
 </div>
@@ -222,7 +250,12 @@
 
 <br>
 
-<a href="https://rafzzsnapp.vercel.app/#cara" target="_blank" rel="noopener noreferrer" class="menu-link">
+<a
+    href="https://rafzzsnapp.vercel.app/#cara"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="menu-link"
+>
     <div class="menu-icon">↓</div>
     <div>
         <b>SnapRafz</b>
@@ -258,33 +291,46 @@
     projects, and innovation.
 </p>
 
+<!-- HERO BANNER -->
+
 <div class="banner-frame">
 
-    <img class="banner-img"
+    <img
+        class="banner-img"
         src="assets/rafztools-banner.jpg"
         alt="RafzVelty Banner"
         loading="eager"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+    >
 
     <div class="banner-fallback">
+
         <div class="orbit-a fallback-orbit"></div>
         <div class="orbit-b fallback-orbit"></div>
 
         <div>
             <div class="fallback-kicker">WELCOME TO</div>
             <div class="fallback-title">RafzVelty</div>
-            <div class="fallback-sub">BUILD IDEAS. CREATE SOLUTIONS.</div>
+            <div class="fallback-sub">
+                BUILD IDEAS. CREATE SOLUTIONS.
+            </div>
         </div>
+
     </div>
 
     <div class="banner-glow"></div>
+
 </div>
 
-</section><!-- ABOUT --><section class="intro-grid" id="about"><div class="intro-label">01 / ABOUT</div>
+</section><!-- ABOUT --><section class="intro-grid" id="about"><div class="intro-label">
+    01 / ABOUT
+</div>
 
 <div class="intro-content">
 
-    <h2>Beyond the <span>ordinary.</span></h2>
+    <h2>
+        Beyond the <span>ordinary.</span>
+    </h2>
 
     <p>
         RafzVelty is a personal digital hub
@@ -308,7 +354,9 @@
 </section><!-- DIGITAL TOOLS --><section class="launch" id="tools"><div class="section-head">
 
     <div>
-        <div class="intro-label">02 / DIGITAL TOOLS</div>
+        <div class="intro-label">
+            02 / DIGITAL TOOLS
+        </div>
 
         <h2>
             Alat <span>RafzVelty.</span>
@@ -322,14 +370,22 @@
 
 </div>
 
-<!-- RAFZ AI CARD - ORIGINAL -->
+
+<!-- =================================
+     RAFZ AI CARD
+     ORIGINAL DESIGN - DO NOT CHANGE
+================================== -->
+
 <article class="tool-card">
 
     <div class="tool-top">
 
         <div class="tool-icon">
-            <img src="assets/rafzvelty-logo.png" alt="RAFZ AI"
-                style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">
+            <img
+                src="assets/rafzvelty-logo.png"
+                alt="RAFZ AI"
+                style="width:100%;height:100%;object-fit:contain;border-radius:inherit;"
+            >
         </div>
 
         <span class="tool-status maintenance">
@@ -353,11 +409,13 @@
             and create something new.
         </p>
 
-        <div class="swipe-control"
+        <div
+            class="swipe-control"
             id="swipeControl"
             role="button"
             tabindex="0"
-            aria-label="Swipe to open RAFZ AI">
+            aria-label="Swipe to open RAFZ AI"
+        >
 
             <span class="swipe-text">
                 SWIPE TO OPEN RAFZ AI
@@ -373,7 +431,11 @@
 
 </article>
 
-<!-- SNAPRAFZ CARD -->
+
+<!-- =================================
+     SNAPRAFZ CARD
+================================== -->
+
 <article class="tool-card">
 
     <div class="tool-top">
@@ -403,30 +465,41 @@
             videos in high quality with just one click.
         </p>
 
-        <a class="snap-open"
-            href="https://rafzzsnapp.vercel.app/#cara"
-            target="_blank"
-            rel="noopener noreferrer">
+        <!-- SNAPRAFZ SWIPE -->
 
-            <span class="snap-open-text">
-                OPEN SNAPRAFZ
+        <div
+            class="swipe-control snap-swipe-control"
+            id="snapSwipeControl"
+            role="button"
+            tabindex="0"
+            aria-label="Swipe to open SnapRafz"
+        >
+
+            <span class="swipe-text">
+                SWIPE TO OPEN SNAPRAFZ
             </span>
 
-            <span class="snap-open-arrow">
-                →
-            </span>
+            <div class="swipe-track">
+                <span class="swipe-arrow">→</span>
+            </div>
 
-        </a>
+        </div>
 
     </div>
 
 </article>
 
+
 <!-- COMING SOON -->
+
 <div class="coming-row">
+
     <span>MORE TOOLS</span>
+
     <div class="coming-line"></div>
+
     <b>COMING SOON</b>
+
 </div>
 
 </section></main><!-- FOOTER --><footer><a href="#home" class="brand footer-brand">
@@ -441,19 +514,40 @@
 
 </a>
 
-<span>BUILD IDEAS. CREATE SOLUTIONS.</span>
-<span>© 2026 RAFZVELTY</span>
+<span>
+    BUILD IDEAS. CREATE SOLUTIONS.
+</span>
 
-</footer><!-- TOAST --><div class="toast" id="toast" role="status" aria-live="polite"></div><!-- BACKGROUND MUSIC --><audio id="bgMusic" loop preload="none">
+<span>
+    © 2026 RAFZVELTY
+</span>
+
+</footer><!-- TOAST --><div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+></div><!-- BACKGROUND MUSIC --><audio id="bgMusic" loop preload="none">
     <source src="assets/music.m4a" type="audio/mp4">
-</audio><!-- MUSIC BUTTON --><button type="button" class="music-button"
-id="musicButton" aria-label="Play music" aria-pressed="false">
+</audio><!-- FLOATING MUSIC BUTTON --><button
+type="button"
+class="music-button"
+id="musicButton"
+aria-label="Play music"
+aria-pressed="false"
+
+«»
 
 <span class="music-icon">♫</span>
-<span id="musicButtonText">PLAY MUSIC</span>
+
+<span id="musicButtonText">
+    PLAY MUSIC
+</span>
 
 </button><!-- MUSIC CONTROL --><script>
+
 (() => {
+
     const music = document.getElementById("bgMusic");
     const button = document.getElementById("musicButton");
     const buttonText = document.getElementById("musicButtonText");
@@ -467,15 +561,19 @@ id="musicButton" aria-label="Play music" aria-pressed="false">
         if (music.paused) {
 
             try {
+
                 await music.play();
 
                 buttonText.textContent = "PAUSE MUSIC";
                 button.classList.add("playing");
+
                 button.setAttribute("aria-label", "Pause music");
                 button.setAttribute("aria-pressed", "true");
 
             } catch (error) {
+
                 buttonText.textContent = "PLAY MUSIC";
+
             }
 
         } else {
@@ -484,18 +582,113 @@ id="musicButton" aria-label="Play music" aria-pressed="false">
 
             buttonText.textContent = "PLAY MUSIC";
             button.classList.remove("playing");
+
             button.setAttribute("aria-label", "Play music");
             button.setAttribute("aria-pressed", "false");
 
         }
+
     });
 
     music.addEventListener("ended", () => {
+
         buttonText.textContent = "PLAY MUSIC";
         button.classList.remove("playing");
         button.setAttribute("aria-pressed", "false");
+
     });
 
 })();
-</script><!-- MAIN JAVASCRIPT --><script src="app.js?v=6" defer></script></body>
+
+</script><!-- SNAPRAFZ SWIPE FUNCTION --><script>
+
+(() => {
+
+    const control = document.getElementById("snapSwipeControl");
+
+    if (!control) return;
+
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    let activePointer = null;
+
+    const destination = "https://rafzzsnapp.vercel.app/#cara";
+
+    function openSnapRafz() {
+
+        window.open(
+            destination,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    }
+
+    control.addEventListener("pointerdown", (event) => {
+
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+
+        startX = event.clientX;
+        startY = event.clientY;
+
+        dragging = true;
+        activePointer = event.pointerId;
+
+        control.classList.add("is-dragging");
+
+        try {
+            control.setPointerCapture(event.pointerId);
+        } catch (error) {}
+
+    });
+
+    control.addEventListener("pointerup", (event) => {
+
+        if (!dragging || event.pointerId !== activePointer) return;
+
+        const distanceX = event.clientX - startX;
+        const distanceY = Math.abs(event.clientY - startY);
+
+        dragging = false;
+        activePointer = null;
+
+        control.classList.remove("is-dragging");
+
+        if (distanceX > 90 && distanceX > distanceY) {
+
+            openSnapRafz();
+
+        }
+
+    });
+
+    function resetSwipe() {
+
+        dragging = false;
+        activePointer = null;
+
+        control.classList.remove("is-dragging");
+
+    }
+
+    control.addEventListener("pointercancel", resetSwipe);
+
+    control.addEventListener("lostpointercapture", resetSwipe);
+
+    control.addEventListener("keydown", (event) => {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+
+            openSnapRafz();
+
+        }
+
+    });
+
+})();
+
+</script><!-- MAIN JAVASCRIPT --><script src="app.js?v=7" defer></script></body>
 </html>
