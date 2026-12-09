@@ -1,6 +1,6 @@
 // ==========================================
 // RAFZVELTY — MAIN APPLICATION
-// Version 4.0
+// Version 5.0
 // ==========================================
 
 "use strict";
@@ -10,10 +10,14 @@
 // ==========================================
 
 const CONFIG = {
-    CHAT_AI_URL: "https://rafzai-web.pages.dev/",
-    SWIPE_THRESHOLD: 0.72,
-    SWIPE_ANIMATION: 180,
-    TOAST_DURATION: 3000
+CHAT_AI_URL: "https://rafzai-web.pages.dev/",
+SNAPRAFZ_URL: "https://rafzzsnapp.vercel.app/#cara",
+
+SWIPE_THRESHOLD: 0.72,
+SWIPE_ANIMATION: 180,
+RESET_ANIMATION: 250,
+TOAST_DURATION: 3000
+
 };
 
 // ==========================================
@@ -24,9 +28,6 @@ const menuToggle = document.getElementById("menuToggle");
 const menuPanel = document.getElementById("menuPanel");
 const scrim = document.getElementById("scrim");
 
-const menuChat = document.getElementById("menuChat");
-const swipeControl = document.getElementById("swipeControl");
-
 const backgroundVideo = document.getElementById("backgroundVideo");
 const toast = document.getElementById("toast");
 
@@ -36,29 +37,30 @@ const toast = document.getElementById("toast");
 
 function setMenu(open) {
 
-    if (!menuToggle || !menuPanel || !scrim) return;
+if (!menuToggle || !menuPanel || !scrim) return;
 
-    menuToggle.classList.toggle("active", open);
-    menuPanel.classList.toggle("open", open);
-    scrim.classList.toggle("active", open);
+menuToggle.classList.toggle("active", open);
+menuPanel.classList.toggle("open", open);
+scrim.classList.toggle("active", open);
 
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuPanel.setAttribute("aria-hidden", String(!open));
+menuToggle.setAttribute("aria-expanded", String(open));
+menuPanel.setAttribute("aria-hidden", String(!open));
 
-    document.body.classList.toggle("menu-open", open);
+document.body.classList.toggle("menu-open", open);
+
 }
 
 // Toggle menu
 
 if (menuToggle) {
 
-    menuToggle.addEventListener("click", () => {
+menuToggle.addEventListener("click", () => {
 
-        const isOpen = menuPanel?.classList.contains("open");
+    const isOpen = menuPanel?.classList.contains("open");
 
-        setMenu(!isOpen);
+    setMenu(!isOpen);
 
-    });
+});
 
 }
 
@@ -66,19 +68,19 @@ if (menuToggle) {
 
 if (scrim) {
 
-    scrim.addEventListener("click", () => {
-        setMenu(false);
-    });
+scrim.addEventListener("click", () => {
+    setMenu(false);
+});
 
 }
 
 // Close with Escape
 
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", event => {
 
-    if (event.key === "Escape") {
-        setMenu(false);
-    }
+if (event.key === "Escape") {
+    setMenu(false);
+}
 
 });
 
@@ -86,13 +88,13 @@ document.addEventListener("keydown", (event) => {
 
 if (menuPanel) {
 
-    menuPanel.querySelectorAll("a").forEach((link) => {
+menuPanel.querySelectorAll("a").forEach(link => {
 
-        link.addEventListener("click", () => {
-            setMenu(false);
-        });
-
+    link.addEventListener("click", () => {
+        setMenu(false);
     });
+
+});
 
 }
 
@@ -104,269 +106,440 @@ let toastTimer = null;
 
 function showToast(message) {
 
-    if (!toast) return;
+if (!toast) return;
 
-    toast.textContent = message;
-    toast.classList.add("show");
+toast.textContent = message;
+toast.classList.add("show");
 
-    clearTimeout(toastTimer);
+clearTimeout(toastTimer);
 
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, CONFIG.TOAST_DURATION);
+toastTimer = setTimeout(() => {
+
+    toast.classList.remove("show");
+
+}, CONFIG.TOAST_DURATION);
 
 }
 
 // ==========================================
-// RAFZ AI NAVIGATION
+// NAVIGATION FUNCTIONS
 // ==========================================
 
 function openChat() {
 
-    if (!CONFIG.CHAT_AI_URL) {
+if (!CONFIG.CHAT_AI_URL) {
 
-        showToast("RAFZ AI belum tersedia.");
+    showToast("RAFZ AI belum tersedia.");
 
-        return;
-    }
+    return;
 
-    window.location.href = CONFIG.CHAT_AI_URL;
+}
+
+window.location.assign(CONFIG.CHAT_AI_URL);
+
+}
+
+function openSnapRafz() {
+
+if (!CONFIG.SNAPRAFZ_URL) {
+
+    showToast("SnapRafz belum tersedia.");
+
+    return;
+
+}
+
+window.location.assign(CONFIG.SNAPRAFZ_URL);
 
 }
 
 // ==========================================
-// SWIPE CONTROL — RAFZ AI
-// Swipe RIGHT TO LEFT
+// UNIVERSAL SWIPE SYSTEM
+// RAFZ AI + SNAPRAFZ
 // ==========================================
 
-(function initSwipeControl() {
+function initSwipeControl(options) {
 
-    if (!swipeControl) return;
+const {
+    id,
+    destination,
+    label,
+    direction = "left"
+} = options;
 
-    const knob = swipeControl.querySelector(".swipe-track");
+const control = document.getElementById(id);
 
-    if (!knob) {
-        console.warn("RAFZVELTY: Swipe knob not found.");
+if (!control) {
+
+    console.warn(
+        `RAFZVELTY: ${id} element not found.`
+    );
+
+    return;
+
+}
+
+const knob = control.querySelector(".swipe-track");
+
+if (!knob) {
+
+    console.warn(
+        `RAFZVELTY: Swipe knob not found in ${id}.`
+    );
+
+    return;
+
+}
+
+let startX = 0;
+let currentOffset = 0;
+let maxOffset = 0;
+
+let dragging = false;
+let completed = false;
+
+let activePointerId = null;
+
+// --------------------------------------
+// INITIAL STYLING
+// --------------------------------------
+
+control.style.touchAction = "none";
+control.style.userSelect = "none";
+control.style.webkitUserSelect = "none";
+
+knob.style.willChange = "transform";
+knob.style.transition = "transform 0.15s ease";
+
+// --------------------------------------
+// CALCULATE SWIPE DISTANCE
+// --------------------------------------
+
+function calculateMaxOffset() {
+
+    const controlRect = control.getBoundingClientRect();
+    const knobRect = knob.getBoundingClientRect();
+
+    const style = getComputedStyle(control);
+
+    const paddingLeft =
+        parseFloat(style.paddingLeft) || 0;
+
+    const paddingRight =
+        parseFloat(style.paddingRight) || 0;
+
+    maxOffset = Math.max(
+        0,
+        controlRect.width -
+        knobRect.width -
+        paddingLeft -
+        paddingRight
+    );
+
+    return maxOffset;
+
+}
+
+// --------------------------------------
+// UPDATE KNOB POSITION
+// --------------------------------------
+
+function updatePosition(distance) {
+
+    currentOffset = Math.max(
+        0,
+        Math.min(maxOffset, distance)
+    );
+
+    knob.style.transition = "none";
+
+    const movement =
+        direction === "left"
+            ? -currentOffset
+            : currentOffset;
+
+    knob.style.transform =
+        `translateX(${movement}px)`;
+
+}
+
+// --------------------------------------
+// RESET SWIPE
+// --------------------------------------
+
+function resetSwipe() {
+
+    currentOffset = 0;
+
+    knob.style.transition =
+        `transform ${CONFIG.RESET_ANIMATION}ms cubic-bezier(.2,.8,.2,1)`;
+
+    knob.style.transform = "translateX(0)";
+
+    control.classList.remove("dragging");
+    control.classList.remove("done");
+
+}
+
+// --------------------------------------
+// START SWIPE
+// --------------------------------------
+
+function startSwipe(event) {
+
+    if (completed || dragging) return;
+
+    if (
+        event.pointerType === "mouse" &&
+        event.button !== 0
+    ) {
         return;
     }
 
-    let startX = 0;
-    let currentOffset = 0;
-    let maxOffset = 0;
+    calculateMaxOffset();
 
-    let dragging = false;
-    let completed = false;
+    if (maxOffset <= 0) {
 
-    let activePointerId = null;
-
-    // Mobile touch support
-    swipeControl.style.touchAction = "none";
-    swipeControl.style.userSelect = "none";
-    swipeControl.style.webkitUserSelect = "none";
-
-    knob.style.willChange = "transform";
-    knob.style.transition = "transform 0.15s ease";
-
-    // Calculate maximum distance
-
-    function calculateMaxOffset() {
-
-        const controlWidth = swipeControl.getBoundingClientRect().width;
-        const knobWidth = knob.getBoundingClientRect().width;
-
-        const style = getComputedStyle(swipeControl);
-
-        const paddingLeft = parseFloat(style.paddingLeft) || 0;
-        const paddingRight = parseFloat(style.paddingRight) || 0;
-
-        maxOffset = Math.max(
-            0,
-            controlWidth - knobWidth - paddingLeft - paddingRight
+        console.warn(
+            `RAFZVELTY: Invalid swipe width for ${id}.`
         );
 
-        return maxOffset;
+        return;
+
     }
 
-    // Update knob position
+    dragging = true;
 
-    function updatePosition(distance) {
+    activePointerId = event.pointerId;
 
-        currentOffset = Math.max(
-            0,
-            Math.min(maxOffset, distance)
+    startX = event.clientX;
+
+    currentOffset = 0;
+
+    control.classList.add("dragging");
+
+    try {
+
+        control.setPointerCapture(
+            event.pointerId
         );
 
-        knob.style.transition = "none";
+    } catch (error) {}
 
-        knob.style.transform = `translateX(${-currentOffset}px)`;
+    event.preventDefault();
 
+}
+
+// --------------------------------------
+// MOVE SWIPE
+// --------------------------------------
+
+function moveSwipe(event) {
+
+    if (!dragging) return;
+
+    if (event.pointerId !== activePointerId) return;
+
+    const distance =
+        direction === "left"
+            ? startX - event.clientX
+            : event.clientX - startX;
+
+    updatePosition(distance);
+
+    event.preventDefault();
+
+}
+
+// --------------------------------------
+// FINISH SWIPE
+// --------------------------------------
+
+function endSwipe(event) {
+
+    if (!dragging) return;
+
+    if (
+        event &&
+        event.pointerId !== activePointerId
+    ) {
+        return;
     }
 
-    // Reset knob
+    dragging = false;
 
-    function resetSwipe() {
+    activePointerId = null;
 
-        currentOffset = 0;
+    control.classList.remove("dragging");
 
-        knob.style.transition = "transform 0.25s cubic-bezier(.2,.8,.2,1)";
-        knob.style.transform = "translateX(0)";
+    const requiredDistance =
+        maxOffset * CONFIG.SWIPE_THRESHOLD;
 
-        swipeControl.classList.remove("dragging");
+    if (currentOffset >= requiredDistance) {
 
-    }
+        completed = true;
 
-    // Start swipe
+        const finalPosition =
+            direction === "left"
+                ? -maxOffset
+                : maxOffset;
 
-    function startSwipe(event) {
+        knob.style.transition =
+            `transform ${CONFIG.SWIPE_ANIMATION}ms ease`;
 
-        if (completed || dragging) return;
+        knob.style.transform =
+            `translateX(${finalPosition}px)`;
 
-        if (event.pointerType === "mouse" && event.button !== 0) {
-            return;
-        }
+        control.classList.add("done");
 
-        calculateMaxOffset();
+        showToast(`Opening ${label}...`);
 
-        if (maxOffset <= 0) {
-            console.warn("RAFZVELTY: Swipe area is too small.");
-            return;
-        }
+        setTimeout(() => {
 
-        dragging = true;
+            if (typeof destination === "function") {
+                destination();
+            }
 
-        activePointerId = event.pointerId;
-        startX = event.clientX;
+        }, CONFIG.SWIPE_ANIMATION);
 
-        currentOffset = 0;
-
-        swipeControl.classList.add("dragging");
-
-        try {
-            swipeControl.setPointerCapture(event.pointerId);
-        } catch (error) {}
-
-        event.preventDefault();
-
-    }
-
-    // Move swipe
-
-    function moveSwipe(event) {
-
-        if (!dragging) return;
-
-        if (event.pointerId !== activePointerId) return;
-
-        const distance = startX - event.clientX;
-
-        updatePosition(distance);
-
-        event.preventDefault();
-
-    }
-
-    // Finish swipe
-
-    function endSwipe(event) {
-
-        if (!dragging) return;
-
-        if (
-            event &&
-            event.pointerId !== activePointerId
-        ) {
-            return;
-        }
-
-        dragging = false;
-        activePointerId = null;
-
-        swipeControl.classList.remove("dragging");
-
-        const requiredDistance = maxOffset * CONFIG.SWIPE_THRESHOLD;
-
-        if (currentOffset >= requiredDistance) {
-
-            completed = true;
-
-            knob.style.transition = "transform 0.18s ease";
-            knob.style.transform = `translateX(${-maxOffset}px)`;
-
-            swipeControl.classList.add("done");
-
-            showToast("Opening RAFZ AI...");
-
-            setTimeout(() => {
-                openChat();
-            }, CONFIG.SWIPE_ANIMATION);
-
-        } else {
-
-            resetSwipe();
-
-        }
-
-    }
-
-    // Cancel swipe
-
-    function cancelSwipe(event) {
-
-        if (!dragging) return;
-
-        dragging = false;
-        activePointerId = null;
+    } else {
 
         resetSwipe();
 
     }
 
-    // Pointer events
+}
 
-    swipeControl.addEventListener("pointerdown", startSwipe);
+// --------------------------------------
+// CANCEL SWIPE
+// --------------------------------------
 
-    swipeControl.addEventListener("pointermove", moveSwipe);
+function cancelSwipe() {
 
-    swipeControl.addEventListener("pointerup", endSwipe);
+    if (!dragging) return;
 
-    swipeControl.addEventListener("pointercancel", cancelSwipe);
+    dragging = false;
 
-    // Keyboard support
+    activePointerId = null;
 
-    swipeControl.addEventListener("keydown", (event) => {
+    resetSwipe();
 
-        if (
-            event.key === "Enter" ||
-            event.key === " "
-        ) {
+}
 
-            event.preventDefault();
+// --------------------------------------
+// POINTER EVENTS
+// --------------------------------------
 
-            if (!completed) {
-                completed = true;
-                openChat();
-            }
+control.addEventListener(
+    "pointerdown",
+    startSwipe
+);
 
-        }
+control.addEventListener(
+    "pointermove",
+    moveSwipe
+);
 
-    });
+control.addEventListener(
+    "pointerup",
+    endSwipe
+);
 
-    // Recalculate on screen resize
+control.addEventListener(
+    "pointercancel",
+    cancelSwipe
+);
 
-    window.addEventListener("resize", () => {
+control.addEventListener(
+    "lostpointercapture",
+    cancelSwipe
+);
 
-        if (!dragging && !completed) {
-            calculateMaxOffset();
-            resetSwipe();
-        }
+// --------------------------------------
+// KEYBOARD SUPPORT
+// --------------------------------------
 
-    });
+control.addEventListener("keydown", event => {
 
-    calculateMaxOffset();
+    if (
+        event.key === "Enter" ||
+        event.key === " "
+    ) {
 
-    console.log("RAFZVELTY: Swipe control initialized.");
+        event.preventDefault();
 
-})();
+        if (completed) return;
+
+        completed = true;
+
+        destination();
+
+    }
+
+});
+
+// --------------------------------------
+// RESIZE SUPPORT
+// --------------------------------------
+
+window.addEventListener("resize", () => {
+
+    if (!dragging && !completed) {
+
+        calculateMaxOffset();
+
+        resetSwipe();
+
+    }
+
+});
+
+// --------------------------------------
+// INITIALIZE
+// --------------------------------------
+
+calculateMaxOffset();
+
+console.log(
+    `RAFZVELTY: ${label} swipe initialized.`
+);
+
+}
+
+// ==========================================
+// RAFZ AI SWIPE
+// Swipe RIGHT TO LEFT
+// ==========================================
+
+initSwipeControl({
+
+id: "swipeControl",
+
+destination: openChat,
+
+label: "RAFZ AI",
+
+direction: "left"
+
+});
+
+// ==========================================
+// SNAPRAFZ SWIPE
+// Swipe RIGHT TO LEFT
+// GREEN ACCENT
+// ==========================================
+
+initSwipeControl({
+
+id: "snapSwipeControl",
+
+destination: openSnapRafz,
+
+label: "SnapRafz",
+
+direction: "left"
+
+});
 
 // ==========================================
 // BACKGROUND VIDEO
@@ -374,39 +547,48 @@ function openChat() {
 
 (function initBackgroundVideo() {
 
-    const video = backgroundVideo;
+const video = backgroundVideo;
 
-    if (!video) return;
+if (!video) return;
 
-    video.autoplay = true;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
+video.autoplay = true;
+video.muted = true;
+video.loop = true;
+video.playsInline = true;
 
-    video.setAttribute("autoplay", "");
-    video.setAttribute("muted", "");
-    video.setAttribute("loop", "");
-    video.setAttribute("playsinline", "");
+video.setAttribute("autoplay", "");
+video.setAttribute("muted", "");
+video.setAttribute("loop", "");
+video.setAttribute("playsinline", "");
 
-    function playBackgroundVideo() {
+function playBackgroundVideo() {
 
-        if (!video.paused) return;
+    if (!video.paused) return;
 
-        video.play().catch(() => {
-            // Browser may delay autoplay.
-        });
+    video.play().catch(() => {
 
-    }
-
-    playBackgroundVideo();
-
-    document.addEventListener("visibilitychange", () => {
-
-        if (document.visibilityState === "visible") {
-            playBackgroundVideo();
-        }
+        // Browser may delay autoplay.
 
     });
+
+}
+
+playBackgroundVideo();
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (
+            document.visibilityState === "visible"
+        ) {
+
+            playBackgroundVideo();
+
+        }
+
+    }
+);
 
 })();
 
@@ -416,9 +598,11 @@ function openChat() {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    document.body.classList.add("loaded");
+document.body.classList.add("loaded");
 
-    console.log("RAFZVELTY initialized successfully.");
+console.log(
+    "RAFZVELTY initialized successfully."
+);
 
 });
 
@@ -427,11 +611,16 @@ document.addEventListener("DOMContentLoaded", () => {
 // ==========================================
 
 console.log(
-    "%c RAFZVELTY ",
-    "background:#071c2b;color:#55d6ff;padding:10px 18px;font-size:16px;font-weight:bold;border-radius:8px;"
+"%c RAFZVELTY ",
+"background:#071c2b;color:#55d6ff;padding:10px 18px;font-size:16px;font-weight:bold;border-radius:8px;"
 );
 
 console.log(
-    "%c Build Ideas. Create Solutions. ",
-    "color:#55d6ff;font-size:12px;"
+"%c Build Ideas. Create Solutions. ",
+"color:#55d6ff;font-size:12px;"
+);
+
+console.log(
+"%c TWO TOOLS CONNECTED ",
+"background:#092d35;color:#35e99a;padding:7px 12px;font-weight:bold;border-radius:5px;"
 );
