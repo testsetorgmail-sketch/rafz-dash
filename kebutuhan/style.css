@@ -982,3 +982,39 @@ body {
   position: relative;
   background: transparent;
 }
+/* BACKGROUND FALLBACK */
+html,
+body {
+background-color: #071c2b !important;
+min-height: 100%;
+}
+
+/* VIDEO BACKGROUND */
+.video-background {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+z-index: -2;
+overflow: hidden;
+background: #071c2b;
+pointer-events: none;
+}
+
+.video-background video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center;
+}
+
+/* OVERLAY */
+.video-overlay {
+position: fixed;
+inset: 0;
+z-index: -1;
+background: rgba(3, 12, 25, 0.68);
+pointer-events: none;
+}
