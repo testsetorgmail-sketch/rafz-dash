@@ -1041,3 +1041,26 @@ z-index: 1;
 .ambient {
 z-index: 0;
 }
+/* MAINTENANCE STATUS */
+
+.tool-status.maintenance {
+  color: #ff5555;
+}
+
+.tool-status.maintenance i {
+  background: #ff3333;
+  box-shadow: 0 0 12px #ff3333;
+  animation: maintenancePulse 1.5s infinite;
+}
+
+@keyframes maintenancePulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 12px #ff3333;
+  }
+
+  50% {
+    opacity: .4;
+    box-shadow: 0 0 3px #ff3333;
+  }
+}
