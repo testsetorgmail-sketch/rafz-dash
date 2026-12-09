@@ -988,33 +988,56 @@ body {
 background-color: #071c2b !important;
 min-height: 100%;
 }
-
 /* VIDEO BACKGROUND */
+html {
+background: #071c2b;
+}
+
+body {
+position: relative;
+isolation: isolate;
+background: transparent !important;
+min-height: 100vh;
+}
+
+/* VIDEO */
 .video-background {
 position: fixed;
 inset: 0;
-width: 100%;
-height: 100%;
-z-index: -2;
+z-index: -1;
 overflow: hidden;
 background: #071c2b;
 pointer-events: none;
 }
 
 .video-background video {
-position: absolute;
-inset: 0;
 width: 100%;
 height: 100%;
 object-fit: cover;
 object-position: center;
 }
 
-/* OVERLAY */
+/* DARK OVERLAY */
 .video-overlay {
 position: fixed;
 inset: 0;
-z-index: -1;
-background: rgba(3, 12, 25, 0.68);
+z-index: 0;
+background: rgba(3, 12, 25, 0.65);
 pointer-events: none;
+}
+
+/* CONTENT ABOVE VIDEO */
+.topbar,
+main,
+footer,
+.menu-panel,
+.scrim,
+.toast {
+position: relative;
+z-index: 1;
+}
+
+/* KEEP VIDEO BEHIND CONTENT */
+.ambient {
+z-index: 0;
 }
