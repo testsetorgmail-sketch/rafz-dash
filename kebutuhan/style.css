@@ -1259,3 +1259,75 @@ footer > span {
     }
 
 }
+/* =================================
+SNAPRAFZ — TOOL CARD
+================================= */
+
+.snap-icon {
+width: 84px;
+height: 84px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 22px;
+background: linear-gradient(145deg, #0c2035, #071426);
+border: 1px solid rgba(84,217,237,.2);
+box-shadow: 0 8px 25px rgba(0,0,0,.2);
+color: #35e99a;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 27px;
+font-weight: 800;
+}
+
+.snap-status {
+display: flex;
+align-items: center;
+gap: 9px;
+color: #35e99a;
+font-size: 12px;
+font-weight: 800;
+letter-spacing: 1.5px;
+}
+
+.snap-status i {
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #35e99a;
+box-shadow: 0 0 12px rgba(53,233,154,.8);
+}
+
+/* SNAPRAFZ SWIPE */
+
+#snapSwipeControl {
+border-color: rgba(53,233,154,.25);
+background: rgba(3,18,34,.75);
+}
+
+#snapSwipeControl .swipe-track {
+background: linear-gradient(135deg,#35e99a,#16b978);
+box-shadow: 0 0 22px rgba(53,233,154,.2);
+}
+
+#snapSwipeControl .swipe-arrow {
+color: #03251a;
+}
+
+#snapSwipeControl .swipe-text {
+color: #b8d4d8;
+}
+
+#snapSwipeControl:hover {
+border-color: #35e99a;
+box-shadow: 0 0 25px rgba(53,233,154,.1);
+}
+
+/* SNAPRAFZ CARD */
+
+.snap-card {
+transition: .35s ease;
+}
+
+.snap-card:hover {
+transform: translateY(-4px);
+}
