@@ -30,12 +30,13 @@ if (!toggle || !panel || !scrim) return;
 
 toggle.classList.toggle("active", open);
 panel.classList.toggle("open", open);
-scrim.classList.toggle("show", open);
+scrim.classList.toggle("active", open);
 
 toggle.setAttribute("aria-expanded", String(open));
 panel.setAttribute("aria-hidden", String(!open));
 
 document.body.classList.toggle("menu-open", open);
+
 }
 
 if (toggle && panel && scrim) {
@@ -44,20 +45,21 @@ setMenu(!panel.classList.contains("open"));
 });
 
 scrim.addEventListener("click", () => {
-setMenu(false);
+    setMenu(false);
 });
 
 document.addEventListener("keydown", (event) => {
-if (event.key === "Escape") {
-setMenu(false);
-}
+    if (event.key === "Escape") {
+        setMenu(false);
+    }
 });
 
 panel.querySelectorAll('a[href^="#"]').forEach((link) => {
-link.addEventListener("click", () => {
-setMenu(false);
+    link.addEventListener("click", () => {
+        setMenu(false);
+    });
 });
-});
+
 }
 
 // ==========================================
@@ -75,12 +77,13 @@ toast.classList.add("show");
 clearTimeout(toastTimer);
 
 toastTimer = setTimeout(() => {
-toast.classList.remove("show");
+    toast.classList.remove("show");
 }, 3000);
+
 }
 
 // ==========================================
-// OPEN CHAT AI
+// OPEN RAFZ AI
 // ==========================================
 
 function openChat() {
@@ -90,20 +93,22 @@ return;
 }
 
 window.location.href = CHAT_AI_URL;
+
 }
 
 if (menuChat) {
 menuChat.addEventListener("click", (event) => {
 event.preventDefault();
 
-setMenu(false);
-openChat();
-
+    setMenu(false);
+    openChat();
 });
+
 }
 
 // ==========================================
-// SWIPE TO OPEN
+// SWIPE TO OPEN RAFZ AI
+// Swipe direction: RIGHT TO LEFT
 // ==========================================
 
 const slider = document.getElementById("swipeControl");
@@ -112,81 +117,78 @@ if (slider) {
 const knob = slider.querySelector(".swipe-track");
 
 if (knob) {
-let startX = 0;
-let offset = 0;
-let dragging = false;
-let completed = false;
+    let startX = 0;
+    let offset = 0;
+    let dragging = false;
+    let completed = false;
 
-function getMaxOffset() {
-  return Math.max(
-    0,
-    slider.clientWidth - knob.offsetWidth - 14
-  );
+    function getMaxOffset() {
+        return Math.max(
+            0,
+            slider.clientWidth - knob.offsetWidth - 14
+        );
+    }
+
+    function begin(event) {
+        if (completed) return;
+
+        dragging = true;
+        startX = event.clientX;
+        offset = 0;
+
+        slider.classList.add("dragging");
+
+        if (slider.setPointerCapture) {
+            slider.setPointerCapture(event.pointerId);
+        }
+    }
+
+    function move(event) {
+        if (!dragging) return;
+
+        const max = getMaxOffset();
+
+        offset = Math.max(
+            -max,
+            Math.min(0, event.clientX - startX)
+        );
+
+        knob.style.transform = `translateX(${offset}px)`;
+    }
+
+    function end() {
+        if (!dragging) return;
+
+        dragging = false;
+        slider.classList.remove("dragging");
+
+        const max = getMaxOffset();
+
+        if (max > 0 && Math.abs(offset) >= max * 0.72) {
+            completed = true;
+
+            knob.style.transform = `translateX(${-max}px)`;
+            slider.classList.add("done");
+
+            setTimeout(openChat, 180);
+        } else {
+            knob.style.transform = "translateX(0)";
+        }
+    }
+
+    slider.addEventListener("pointerdown", begin);
+    slider.addEventListener("pointermove", move);
+    slider.addEventListener("pointerup", end);
+    slider.addEventListener("pointercancel", end);
+
+    slider.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openChat();
+        }
+    });
 }
 
-function begin(event) {
-  if (completed) return;
-
-  dragging = true;
-  startX = event.clientX;
-  offset = 0;
-
-  slider.classList.add("dragging");
-
-  if (slider.setPointerCapture) {
-    slider.setPointerCapture(event.pointerId);
-  }
-}
-
-function move(event) {
-  if (!dragging) return;
-
-  const max = getMaxOffset();
-
-  offset = Math.max(
-    0,
-    Math.min(max, event.clientX - startX)
-  );
-
-  knob.style.transform = `translateX(${offset}px)`;
-}
-
-function end() {
-  if (!dragging) return;
-
-  dragging = false;
-  slider.classList.remove("dragging");
-
-  const max = getMaxOffset();
-
-  if (max > 0 && offset >= max * 0.72) {
-    completed = true;
-
-    knob.style.transform = `translateX(${max}px)`;
-    slider.classList.add("done");
-
-    setTimeout(openChat, 180);
-  } else {
-    knob.style.transform = "translateX(0)";
-  }
-}
-
-slider.addEventListener("pointerdown", begin);
-slider.addEventListener("pointermove", move);
-slider.addEventListener("pointerup", end);
-slider.addEventListener("pointercancel", end);
-
-slider.addEventListener("keydown", (event) => {
-  if (
-    event.key === "Enter" ||
-    event.key === " "
-  ) {
-    event.preventDefault();
-    openChat();
-  }
-});
-
-}
 }
 
 // ==========================================
@@ -205,36 +207,30 @@ music.preload = "auto";
 
 let isPlaying = false;
 
-function startMusic() {
-if (isPlaying) return;
-
-const playPromise = music.play();
-
-if (playPromise) {
-  playPromise
-    .then(() => {
-      isPlaying = true;
-
-      removeListeners();
-    })
-    .catch(() => {
-      // Autoplay diblokir browser.
-      // Coba kembali saat interaksi berikutnya.
-    });
-}
-
-}
-
 function removeListeners() {
-document.removeEventListener("click", startMusic);
-document.removeEventListener("touchstart", startMusic);
-document.removeEventListener("keydown", startMusic);
+    document.removeEventListener("click", startMusic);
+    document.removeEventListener("touchstart", startMusic);
+    document.removeEventListener("keydown", startMusic);
 }
 
-// Coba putar otomatis saat halaman dibuka.
+function startMusic() {
+    if (isPlaying) return;
+
+    music.play()
+        .then(() => {
+            isPlaying = true;
+            removeListeners();
+        })
+        .catch(() => {
+            // Autoplay diblokir browser.
+            // Coba kembali setelah interaksi pengguna.
+        });
+}
+
+// Coba autoplay saat halaman dibuka.
 startMusic();
 
-// Fallback tanpa tombol dan tanpa notifikasi.
+// Fallback tanpa tombol dan tanpa notifikasi website.
 document.addEventListener("click", startMusic);
 document.addEventListener("touchstart", startMusic);
 document.addEventListener("keydown", startMusic);
@@ -253,8 +249,9 @@ backgroundVideo.loop = true;
 backgroundVideo.playsInline = true;
 
 backgroundVideo.play().catch(() => {
-// Video akan mengikuti kebijakan browser.
+    // Mengikuti kebijakan autoplay browser.
 });
+
 }
 
 // ==========================================
