@@ -13,7 +13,7 @@ const CONFIG = {
     CHAT_AI_URL: "https://rafzai-web2.pages.dev/",
     SNAPRAFZ_URL: "https://rafzzsnapp.vercel.app/#cara",
     QR_URL: "https://qrcode-sigma-six.vercel.app/#generator",
-    RAFZCHAT_URL: "https://chatfr-beryl.vercel.app/",
+    RAFZCHAT_URL: "https://chatibg.gaizan918.workers.dev/",
 
     SWIPE_THRESHOLD: 0.72,
     SWIPE_ANIMATION: 180,
