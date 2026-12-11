@@ -242,6 +242,83 @@
             border-color: #54d9ed !important;
         }
 
+        /* RAFZCHAT — PRE-LAUNCH / LOCKED */
+        .rafzchat-status {
+            display:flex;
+            align-items:center;
+            gap:9px;
+            color:#ff5364;
+            font-size:12px;
+            font-weight:800;
+            letter-spacing:1.5px;
+        }
+        .rafzchat-status i {
+            width:9px;
+            height:9px;
+            display:inline-block;
+            border-radius:50%;
+            background:#ff5364;
+            box-shadow:0 0 12px rgba(255,83,100,.8);
+        }
+        .rafzchat-icon {
+            width:84px;
+            height:84px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border-radius:22px;
+            color:#ff8290;
+            font-size:34px;
+            background:linear-gradient(145deg,#35131e,#170b17);
+            border:1px solid rgba(255,83,100,.35);
+            box-shadow:0 0 25px rgba(255,83,100,.12);
+        }
+        .rafzchat-lock {
+            position:relative;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            min-height:58px;
+            margin-top:22px;
+            padding:10px 18px 10px 68px;
+            overflow:hidden;
+            border:1px solid rgba(255,83,100,.32);
+            border-radius:16px;
+            background:linear-gradient(110deg,rgba(65,15,27,.72),rgba(24,12,25,.9));
+            color:#ff9aa4;
+            font-size:11px;
+            font-weight:800;
+            letter-spacing:1.2px;
+            text-align:center;
+            cursor:not-allowed;
+            user-select:none;
+            -webkit-user-select:none;
+            opacity:.88;
+        }
+        .rafzchat-lock .lock-track {
+            position:absolute;
+            left:7px;
+            top:7px;
+            bottom:7px;
+            width:44px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border-radius:11px;
+            color:#fff;
+            font-size:19px;
+            background:linear-gradient(145deg,#ff6474,#bd263f);
+            box-shadow:0 0 18px rgba(255,65,90,.28);
+        }
+        .rafzchat-lock small {
+            display:block;
+            margin-top:4px;
+            color:#bd7d88;
+            font-size:9px;
+            font-weight:600;
+            letter-spacing:1px;
+        }
+
         /* RESPONSIVE */
 
         @media (max-width: 480px) {
@@ -408,6 +485,17 @@
             <i>↗</i>
         </a>
 
+        <br>
+
+        <a href="#rafzchat" class="menu-link">
+            <div class="menu-icon">▣</div>
+            <div>
+                <b>RafzChat</b>
+                <small>Currently in maintenance</small>
+            </div>
+            <i>⌑</i>
+        </a>
+
         <div class="menu-soon">
             <span class="soon-dot"></span>
             More tools coming soon
@@ -529,7 +617,7 @@
 
                 <div class="available">
                     <i></i>
-                    THREE TOOLS AVAILABLE
+                    3 ACTIVE · 1 MAINTENANCE
                 </div>
 
             </div>
@@ -696,6 +784,44 @@
 
             </article>
 
+            <!-- RAFZCHAT CARD — LOCKED UNTIL OFFICIAL RELEASE -->
+
+            <article class="tool-card" id="rafzchat">
+
+                <div class="tool-top">
+
+                    <div class="rafzchat-icon" aria-hidden="true">✉</div>
+
+                    <span class="rafzchat-status">
+                        <i></i>
+                        MAINTENANCE
+                    </span>
+
+                </div>
+
+                <div class="tool-info">
+
+                    <span class="tool-tag">COMMUNICATION PLATFORM</span>
+
+                    <h3>RafzChat</h3>
+
+                    <p>
+                        A new space to connect and chat. RafzChat is currently
+                        being prepared and will be available after the official release.
+                    </p>
+
+                    <div class="rafzchat-lock" aria-disabled="true" title="RafzChat belum dirilis">
+                        <span class="lock-track" aria-hidden="true">🔒</span>
+                        <span>
+                            ACCESS LOCKED
+                            <small>UNDER MAINTENANCE · COMING SOON</small>
+                        </span>
+                    </div>
+
+                </div>
+
+            </article>
+
             <!-- COMING SOON -->
 
             <div class="coming-row">
@@ -767,7 +893,7 @@
 
     <!-- APPLICATION SCRIPT -->
 
-    <script src="app.js?v=7"></script>
+    <script src="app.js?v=8"></script>
 
 </body>
 </html>
