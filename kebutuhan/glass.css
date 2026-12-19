@@ -24,16 +24,16 @@
 
 /* BOOT */
 body.booting{overflow:hidden}
-#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:26px;background:#04060f;overflow:hidden;transition:opacity .8s ease,transform .8s cubic-bezier(.7,0,.2,1),filter .8s}
-#boot.out{opacity:0;transform:scale(1.12);filter:blur(14px);pointer-events:none}
-#boot .bl{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(70px);opacity:.55;animation:bdrift 9s ease-in-out infinite alternate}
-#boot .b1{background:#328aff;left:-20vmax;top:-18vmax}
-#boot .b2{background:#9565ff;right:-24vmax;bottom:-22vmax;animation-delay:-3s}
-#boot .b3{background:#ff5f9e;width:36vmax;height:36vmax;left:30%;top:55%;opacity:.35;animation-delay:-6s}
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:26px;background:#04060f;overflow:hidden;transition:opacity .6s ease,transform .6s cubic-bezier(.7,0,.2,1)}
+#boot.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#boot .bl{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.5;will-change:transform;animation:bdrift 9s ease-in-out infinite alternate}
+#boot .b1{background:radial-gradient(circle,#328aff,transparent 65%);left:-20vmax;top:-18vmax}
+#boot .b2{background:radial-gradient(circle,#9565ff,transparent 65%);right:-24vmax;bottom:-22vmax;animation-delay:-3s}
+#boot .b3{background:radial-gradient(circle,#ff5f9e,transparent 65%);width:36vmax;height:36vmax;left:30%;top:55%;opacity:.35;animation-delay:-6s}
 @keyframes bdrift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 #boot .orb{position:relative;width:170px;height:170px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.05));
   border:1px solid rgba(255,255,255,.4);box-shadow:inset 3px 3px 8px rgba(255,255,255,.65),inset -6px -8px 18px rgba(80,120,255,.35),0 30px 80px rgba(0,0,0,.5);
-  -webkit-backdrop-filter:blur(10px) saturate(1.8);backdrop-filter:blur(10px) saturate(1.8);animation:morph 5s ease-in-out infinite,pop .9s cubic-bezier(.2,1.4,.3,1) both}
+  animation:morph 5s ease-in-out infinite,pop .9s cubic-bezier(.2,1.4,.3,1) both}
 #boot .orb::after{content:"";position:absolute;left:16%;top:10%;width:46%;height:22%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(2px);transform:rotate(-24deg)}
 #boot .orb img{width:96px;height:96px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 @keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%}33%{border-radius:42% 58% 40% 60%/58% 42% 58% 42%}66%{border-radius:52% 48% 62% 38%/42% 60% 40% 58%}}
@@ -46,3 +46,20 @@ body.booting{overflow:hidden}
 #boot .bs{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font:500 12px 'DM Sans',sans-serif;color:rgba(255,255,255,.6);opacity:0;transition:opacity .4s}
 #boot .bs.on{opacity:1}
 @media(prefers-reduced-motion:reduce){#boot .bl,#boot .orb{animation:none}}
+
+/* LIGHTER: big surfaces use a cheap blur, refraction only on small ones */
+.tool-card,.menu-link,.banner-frame,.swipe-control,.toast{-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:inset 1.5px 1.5px 0 var(--lg-rim),inset 0 0 20px rgba(255,255,255,.05),0 12px 28px rgba(0,0,0,.28) !important}
+.menu-link{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* FLOATING ROUNDED TOP DOCK */
+body{padding-top:92px}
+.topbar{position:fixed !important;top:max(10px,env(safe-area-inset-top));left:50%;width:min(calc(100% - 20px),760px) !important;min-height:64px !important;padding:8px 10px 8px 14px !important;border-radius:999px !important;
+  transform:translateX(-50%);z-index:60 !important;transition:top .35s ease,min-height .35s ease,width .35s ease,box-shadow .35s ease}
+.topbar .brand-mark{border-radius:50%;overflow:hidden}
+body.scrolled .topbar{min-height:52px !important;width:min(calc(100% - 44px),620px) !important;top:max(8px,env(safe-area-inset-top))}
+.menu-toggle{border-radius:50% !important}
+
+/* SCROLL REVEAL (transform + opacity only) */
+.rv{opacity:0;transform:translate3d(0,34px,0) scale(.97);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none;will-change:auto}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
