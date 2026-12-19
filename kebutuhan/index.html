@@ -342,9 +342,20 @@
         }
 
     </style>
+    <link rel="stylesheet" href="glass.css?v=1">
 </head>
 
 <body>
+
+    <!-- BOOT SCREEN -->
+    <div id="boot" role="status" aria-label="Memuat RafzVelty">
+        <i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i>
+        <div class="orb"><img src="assets/rafzvelty-logo.png" alt=""></div>
+        <div class="bn">Rafz<span>Velty</span></div>
+        <div class="bp"><i></i></div>
+        <div class="bt"><span>Menyiapkan ruang kerjamu</span><b class="pc">0%</b></div>
+        <div class="bs">Ketuk layar untuk menyalakan suara</div>
+    </div>
 
     <!-- BACKGROUND VIDEO -->
 
@@ -487,13 +498,24 @@
 
         <br>
 
+        <a href="#alltube" class="menu-link">
+            <div class="menu-icon">▶</div>
+            <div>
+                <b>AllTube</b>
+                <small>YouTube, Shorts &amp; TikTok</small>
+            </div>
+            <i>↗</i>
+        </a>
+
+        <br>
+
         <a href="#rafzchat" class="menu-link">
             <div class="menu-icon">▣</div>
             <div>
                 <b>RafzChat</b>
-                <small>Currently in maintenance</small>
+                <small>Chat is now open</small>
             </div>
-            <i>⌑</i>
+            <i>↗</i>
         </a>
 
         <div class="menu-soon">
@@ -617,7 +639,7 @@
 
                 <div class="available">
                     <i></i>
-                    3 ACTIVE · 1 MAINTENANCE
+                    4 ACTIVE · 1 MAINTENANCE
                 </div>
 
             </div>
@@ -784,42 +806,46 @@
 
             </article>
 
-            <!-- RAFZCHAT CARD — LOCKED UNTIL OFFICIAL RELEASE -->
+            <!-- RAFZCHAT CARD — UNLOCKED -->
 
             <article class="tool-card" id="rafzchat">
-
                 <div class="tool-top">
-
                     <div class="rafzchat-icon" aria-hidden="true">✉</div>
-
-                    <span class="rafzchat-status">
-                        <i></i>
-                        MAINTENANCE
-                    </span>
-
+                    <span class="snap-status"><i></i>ONLINE</span>
                 </div>
-
                 <div class="tool-info">
-
                     <span class="tool-tag">COMMUNICATION PLATFORM</span>
-
                     <h3>RafzChat</h3>
-
                     <p>
-                        A new space to connect and chat. RafzChat is currently
-                        being prepared and will be available after the official release.
+                        A new space to connect and chat. Send messages,
+                        voice notes, and stay close with friends and groups.
                     </p>
-
-                    <div class="rafzchat-lock" aria-disabled="true" title="RafzChat belum dirilis">
-                        <span class="lock-track" aria-hidden="true">🔒</span>
-                        <span>
-                            ACCESS LOCKED
-                            <small>UNDER MAINTENANCE · COMING SOON</small>
-                        </span>
+                    <div class="swipe-control snap-swipe-control" id="chatSwipeControl" role="button" tabindex="0" aria-label="Swipe to open RafzChat">
+                        <span class="swipe-text">SWIPE TO OPEN RAFZCHAT</span>
+                        <div class="swipe-track"><span class="swipe-arrow">→</span></div>
                     </div>
-
                 </div>
+            </article>
 
+            <!-- ALLTUBE CARD -->
+
+            <article class="tool-card" id="alltube">
+                <div class="tool-top">
+                    <div class="at-icon"><img src="assets/alltube-logo.png" alt="AllTube Logo"></div>
+                    <span class="snap-status"><i></i>ONLINE</span>
+                </div>
+                <div class="tool-info">
+                    <span class="tool-tag">VIDEO PLATFORM</span>
+                    <h3>AllTube</h3>
+                    <p>
+                        Watch YouTube, Shorts, and TikTok in one place.
+                        Search, save, comment, and read Al-Quran too.
+                    </p>
+                    <div class="swipe-control snap-swipe-control" id="alltubeSwipeControl" role="button" tabindex="0" aria-label="Swipe to open AllTube">
+                        <span class="swipe-text">SWIPE TO OPEN ALLTUBE</span>
+                        <div class="swipe-track"><span class="swipe-arrow">→</span></div>
+                    </div>
+                </div>
             </article>
 
             <!-- COMING SOON -->
@@ -893,7 +919,8 @@
 
     <!-- APPLICATION SCRIPT -->
 
-    <script src="app.js?v=8"></script>
+    <script src="fx.js?v=1"></script>
+    <script src="app.js?v=9"></script>
 
 </body>
 </html>
