@@ -84,13 +84,15 @@
 
   // ---------- LIQUID GLASS REFRACTION (Chromium) ----------
   const ua = navigator.userAgent;
-  const refract = /Chrom(e|ium)|Edg\//.test(ua) && !/CriOS|FxiOS|OPiOS/.test(ua) && !/iPhone|iPad/.test(ua);
+  const refract = !matchMedia("(prefers-reduced-motion: reduce)").matches && /Chrom(e|ium)|Edg\//.test(ua) && !/CriOS|FxiOS|OPiOS/.test(ua) && !/iPhone|iPad/.test(ua) && !(navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4);
   const NS = "http://www.w3.org/2000/svg";
   const defs = document.createElementNS(NS, "svg");
   defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.style.cssText = "position:absolute;pointer-events:none";
   document.body.appendChild(defs);
   let uid = 0;
   const SEL = ".topbar,.menu-panel,.tool-card,.music-button,.swipe-control,.toast,.banner-frame";
+  const REF = ".topbar,.menu-panel,.music-button";
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
   function mapUri(w, h, r, edge) {
     const ex = Math.min(48, edge / w * 100), ey = Math.min(48, edge / h * 100);
@@ -118,14 +120,26 @@
   }
   if (refract) {
     const ro = new ResizeObserver(es => es.forEach(e => build(e.target)));
-    const add = () => document.querySelectorAll(SEL).forEach(el => { if (!el._lo) { el._lo = 1; ro.observe(el); build(el); } });
+    const add = () => document.querySelectorAll(REF).forEach(el => { if (!el._lo) { el._lo = 1; ro.observe(el); build(el); } });
     add(); window.addEventListener("load", add);
   }
   // moving specular sheen
-  document.addEventListener("pointermove", e => {
+  let raf = 0;
+  if (!matchMedia("(hover: none)").matches) document.addEventListener("pointermove", e => {
+    if (raf) return; raf = requestAnimationFrame(() => raf = 0);
     const el = e.target.closest && e.target.closest(SEL); if (!el) return;
     const b = el.getBoundingClientRect();
     el.style.setProperty("--mx", ((e.clientX - b.left) / b.width * 100).toFixed(0) + "%");
     el.style.setProperty("--my", ((e.clientY - b.top) / b.height * 100).toFixed(0) + "%");
   }, { passive: true });
+
+  // ---------- ROUNDED DOCK STATE + SCROLL REVEAL ----------
+  let ticking = false;
+  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { document.body.classList.toggle("scrolled", window.scrollY > 24); ticking = false; }); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const targets = document.querySelectorAll(".hero .eyebrow,.hero h1,.hero-copy,.banner-frame,.intro-label,.intro-content,.section-head,.tool-card,.coming-row,footer");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", (el.closest(".hero") ? i * 0.08 : 0) + "s"); io.observe(el); });
+  }
 })();
