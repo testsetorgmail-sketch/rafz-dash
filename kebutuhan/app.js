@@ -14,6 +14,7 @@ const CONFIG = {
     SNAPRAFZ_URL: "https://rafzzsnapp.vercel.app/#cara",
     QR_URL: "https://qrcode-sigma-six.vercel.app/#generator",
     RAFZCHAT_URL: "https://chatibg.gaizan918.workers.dev/",
+    ALLTUBE_URL: "https://alltube-blond.vercel.app/#/",
 
     SWIPE_THRESHOLD: 0.72,
     SWIPE_ANIMATION: 180,
@@ -120,6 +121,22 @@ function openQrGenerator() {
     showToast("Opening RafzQrGenerator...");
 
     window.location.assign(CONFIG.QR_URL);
+
+}
+
+function openRafzChat() {
+
+    showToast("Opening RafzChat...");
+
+    window.location.assign(CONFIG.RAFZCHAT_URL);
+
+}
+
+function openAllTube() {
+
+    showToast("Opening AllTube...");
+
+    window.location.assign(CONFIG.ALLTUBE_URL);
 
 }
 
@@ -442,6 +459,18 @@ initSwipeControl({
     label: "RafzQrGenerator"
 });
 
+initSwipeControl({
+    id: "chatSwipeControl",
+    destination: openRafzChat,
+    label: "RafzChat"
+});
+
+initSwipeControl({
+    id: "alltubeSwipeControl",
+    destination: openAllTube,
+    label: "AllTube"
+});
+
 // ==========================================
 // RESET ALL SWIPE CONTROLS
 // ==========================================
@@ -539,6 +568,6 @@ console.log(
 );
 
 console.log(
-    "%c THREE TOOLS CONNECTED ",
+    "%c FIVE TOOLS CONNECTED ",
     "background:#252044;color:#ad91ff;padding:7px 12px;font-weight:bold;border-radius:5px;"
 );
